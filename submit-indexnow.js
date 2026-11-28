@@ -1,11 +1,11 @@
 /* ============================================================
-   INDEXNOW  —  run:  node submit-indexnow.js
+   INDEXNOW: run:  node submit-indexnow.js
 
    Pushes every URL in sitemap.xml to the IndexNow API, which
    notifies Bing, Yandex, Seznam and others instantly. Free, no
    account, no login.
 
-   Google does NOT use IndexNow — for Google you submit the sitemap
+   Google does NOT use IndexNow, for Google you submit the sitemap
    once in Search Console (see README). This covers everyone else.
 
    Re-run it after adding a publication.
@@ -18,7 +18,7 @@ const HOST = "mostafa-aby.github.io";
 const SITE_URL = "https://" + HOST;
 
 // The key file must be reachable at https://<host>/<key>.txt and contain
-// exactly the key — that is how IndexNow proves you own the site.
+// exactly the key, that is how IndexNow proves you own the site.
 const keyFile = fs
   .readdirSync(__dirname)
   .find((f) => /^[0-9a-f]{8,128}\.txt$/.test(f));
@@ -33,7 +33,7 @@ const sitemap = fs.readFileSync(path.join(__dirname, "sitemap.xml"), "utf8");
 const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 if (!urlList.length) {
-  console.error("No URLs found in sitemap.xml — run `node build.js` first.");
+  console.error("No URLs found in sitemap.xml, run `node build.js` first.");
   process.exit(1);
 }
 

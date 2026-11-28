@@ -64,21 +64,23 @@ body {
   padding: 2rem 1.5rem 4rem;
 }
 
-/* Reading measure. The page column is right for STRUCTURE — publication
+/* Reading measure. The page column is right for STRUCTURE, publication
    entries, news with its date gutter, roles with right-aligned dates, all of
    which want room. Running PROSE does not: at 17px the full column is ~120
-   characters and comfortable prose is 65–75. So prose gets its own narrower
+   characters and comfortable prose is 65-75. So prose gets its own narrower
    measure while the page keeps its width. */
 :root { --measure: 34rem; }   /* rem, so it is the same width everywhere */
 
-.abstract p,
-.entry ul li,
-section > ul:not(.pubs):not(.news):not(.repos) li {
+/* Only PARAGRAPHS take the reading measure (an abstract). Bullets take the
+   full column (Mojtaba's rule, adopted 2026-11-27): the experience bullets are
+   now one or two lines each, a one-line entry has no return sweep to protect,
+   and capping them only forced a wrap with half the column empty beside it. */
+.abstract p {
   max-width: var(--measure);
 }
 
 /* A skills row is NOT prose. It is a labelled, comma-separated list that gets
-   scanned, not read line by line, so the 65–75 character rule does not apply —
+   scanned, not read line by line, so the 65-75 character rule does not apply,
    and capping it made lines wrap in the middle with half the column standing
    empty beside them. It runs the full width like the headings above it. */
 .skill-row { max-width: none; }
@@ -133,7 +135,7 @@ header.masthead .identity { flex: 1 1 300px; }
 /* RULE for every gap in this block: the space BETWEEN two blocks must beat the
    space between lines INSIDE one, or the reader cannot tell where a block ends.
    Line spacing here is 1.62 x 16px, about 26px, so block margins are 1.75rem
-   (28px). They were .85rem (14px) — half the line gap — and the masthead read as
+   (28px). They were .85rem (14px), half the line gap, and the masthead read as
    one undifferentiated mass. Raise the line-height and these must follow. */
 header.masthead .identity p {
   max-width: 38rem;
@@ -149,7 +151,7 @@ header.masthead .identity p {
    gaps on both sides would leave it floating between two blocks, claimed by
    neither. The rule below removes the list's own top margin so this holds. */
 /* Deliberately NOT bold. The three bullets below open with bold labels, and a
-   bold heading over bold labels is four bold things with no hierarchy — the eye
+   bold heading over bold labels is four bold things with no hierarchy, the eye
    cannot tell the header from its contents. So this is set apart by KIND, not
    weight: muted, smaller, letter-spaced caps. If the labels ever lose their
    bold, this can take it back. */
@@ -182,7 +184,28 @@ header.masthead h1 {
 
 .subtitle { color: var(--muted); margin-bottom: .75rem; }
 
-.linkrow { margin-top: .9rem; font-size: .95rem; }
+/* A flex row with icons (from Mojtaba's site, 2026-11-27), so the space on each
+   side of every dot is the same, and each icon clearly belongs to its word. */
+.linkrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .62rem;
+  margin-top: .9rem;
+  font-size: .95rem;
+}
+.linkrow a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  white-space: nowrap;
+}
+.linkrow svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  margin-top: -.08em; /* optical centering on the label's capitals */
+}
 .linkrow .sep { color: var(--sep); }
 
 /* ---------- Section jump nav ----------
@@ -257,8 +280,16 @@ ul.plain { list-style: none; padding-left: 0; }
 }
 
 /* ---------- Publications ---------- */
-ul.pubs { list-style: none; padding-left: 0; }
-ul.pubs > li { margin: 0 0 1.1rem 0; }
+/* Numbered, because the CV numbers them and the two should read the same way.
+   The number also gives a hanging indent, so a wrapped title lines up under
+   itself. The number is in the page's own ink (no gray text). */
+ol.pubs {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: .5rem 0;
+}
+ol.pubs > li { margin: 0 0 1.1rem 0; }
+ol.pubs > li::marker { font-size: .92rem; }
 
 .pub-title { font-weight: 600; }
 .pub-title a { color: var(--text); }
@@ -281,7 +312,7 @@ ul.pubs > li { margin: 0 0 1.1rem 0; }
   border: 1px solid currentColor;
 }
 /* Bright inks on the dark default. Contrast against #111:
-   green 9.7:1, amber 11.4:1, blue 6.3:1 — all well past AA. */
+   green 9.7:1, amber 11.4:1, blue 6.3:1, all well past AA. */
 .badge-published { color: #4ade80; }
 .badge-review    { color: #fbbf24; }
 .badge-revision  { color: #fbbf24; }
@@ -325,7 +356,7 @@ figure.fig figcaption {
 }
 
 /* The hook is the one line that has to land; the bullets carry the detail.
-   Both stay at reading width — a bullet that wraps stops being scannable. */
+   Both stay at reading width, a bullet that wraps stops being scannable. */
 .project .hook {
   font-size: 1.02rem;
   margin: 0 0 .5rem;
@@ -340,7 +371,7 @@ ul.points li {
 }
 
 /* Headline numbers for work whose figures are not public yet. Text tokens
-   only — a number is not a data series and gets no colour of its own. */
+   only, a number is not a data series and gets no colour of its own. */
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -358,8 +389,8 @@ ul.points li {
 .stat-label { color: var(--muted); font-size: .82rem; margin-top: .15rem; }
 
 /* A hairline between research entries. Sections already announce themselves
-   with a ruled h2 — a second rule between them would make the page look like a
-   spreadsheet — but two projects in a row are long blocks with nothing between
+   with a ruled h2, a second rule between them would make the page look like a
+   spreadsheet, but two projects in a row are long blocks with nothing between
    them but air, and that is where a reader loses the boundary. */
 .project + .project {
   border-top: 1px solid var(--rule);
@@ -420,7 +451,7 @@ ul.news .what { flex: 1; }
 
 /* ---------- Paper detail page ----------
    A paper page is one block of prose, so the WHOLE article shares the
-   reading measure — title, authors, venue, links and abstract all end at
+   reading measure, title, authors, venue, links and abstract all end at
    the same right edge. Capping only the abstract made it look narrower
    than the heading above it. */
 .paper { max-width: var(--measure); }

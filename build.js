@@ -1,5 +1,5 @@
 /* ============================================================
-   BUILD SCRIPT  —  run:  node build.js
+   BUILD SCRIPT ,  run:  node build.js
 
    Reads assets/data.js and writes real, static HTML files:
      index.html               the homepage
@@ -18,13 +18,13 @@ const path = require("path");
 
 /* ---- CHANGE THIS if you buy a custom domain --------------- */
 const SITE_URL = "https://mostafa-aby.github.io";
-/* e.g. "https://mostafajafarian.com"  — no trailing slash.
+/* e.g. "https://mostafajafarian.com" , no trailing slash.
    This must match your GitHub username: a repo named
    <username>.github.io is served at https://<username>.github.io  */
 
 /* ---- ORCID -------------------------------------------------
    Free, takes five minutes: https://orcid.org/register
-   Worth doing — it is how a search engine ties your name to your
+   Worth doing, it is how a search engine ties your name to your
    publication record, and it disambiguates you from every other
    Jafarian in the index. Paste the full URL here when you have it,
    e.g. "https://orcid.org/0000-0002-1825-0097".                 */
@@ -41,7 +41,7 @@ const BING_SITE_VERIFICATION = "";
 
 /* ---- Cache busting ----------------------------------------
    Browsers cache CSS and JS hard. Without this, editing style.css and
-   pushing leaves visitors — and you — looking at the old design until the
+   pushing leaves visitors, and you, looking at the old design until the
    cache expires. Appending a hash of the file's own contents means the URL
    changes only when the file changes, so updates appear immediately and
    unchanged files stay cached. */
@@ -69,12 +69,12 @@ const D = load();
 
 /* ---- Helpers ---------------------------------------------- */
 const stripTags = (s) => String(s).replace(/<[^>]*>/g, "");
-// JSON-LD holds plain text, not HTML — turn &amp; back into & etc.
+// JSON-LD holds plain text, not HTML, turn &amp; back into & etc.
 const unescapeHtml = (s) =>
   String(s)
     .replace(/&amp;/g, "&")
-    .replace(/&mdash;/g, "—")
-    .replace(/&ndash;/g, "–")
+    .replace(/&mdash;/g, ", ")
+    .replace(/&ndash;/g, "-")
     .replace(/&middot;/g, "·")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">");
@@ -113,20 +113,34 @@ const paragraphs = (text) =>
     .map((p) => `<p>${p}</p>`)
     .join("");
 
+/* Link icons (from Mojtaba's site, 2026-11-27). Inline, so the page still makes
+   no external requests. Keyed by the link's own name in data.js; a link with no
+   matching icon just shows its label. The label always stays beside the icon,
+   which matters most for the marks people do not recognize (Scholar, CV). */
+const ICONS = {
+  Email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>`,
+  Scholar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V17c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-5.5"/></svg>`,
+  GitHub: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>`,
+  LinkedIn: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.98h4.56V24H.22V8.98Zm7.9 0h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V24h-4.56v-7.38c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H8.12V8.98Z"/></svg>`,
+  "CV (PDF)": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>`,
+};
+
 /* ---- Section renderers ------------------------------------ */
 function masthead(base) {
   const linkHtml = D.links
     .map((l, i) => {
       const absolute = /^https?:/.test(l.url);
       const mail = l.url.startsWith("mailto:");
-      // Anything else — assets/cv.pdf, cv/ — is ours, so it takes the page's base.
+      // Anything else, assets/cv.pdf, cv/, is ours, so it takes the page's base.
       const url = absolute || mail ? l.url : base + l.url;
       // Absolute links leave the site, and so does a PDF - both get their own
       // tab, so a recruiter reading the CV has not lost the page behind it.
       const newTab = absolute || /\.pdf$/i.test(l.url);
       const attrs = newTab ? ` target="_blank" rel="noopener noreferrer"` : "";
-      const sep = i < D.links.length - 1 ? `<span class="sep"> &middot; </span>` : "";
-      return `<a href="${url}"${attrs}>${l.name}</a>${sep}`;
+      // No spaces around the dot: .linkrow is a flex row, and its gap sets the
+      // space on both sides of each dot evenly.
+      const sep = i < D.links.length - 1 ? `<span class="sep">&middot;</span>` : "";
+      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>${sep}`;
     })
     .join("");
 
@@ -161,7 +175,7 @@ function masthead(base) {
    wrapper, its id and its <h2> are added once, in homeSections(), so the jump
    nav and the page can never drift apart.
 
-   Every renderer must return "" — not an empty <ul> — when it has no data, so
+   Every renderer must return "", not an empty <ul>, when it has no data, so
    that an empty section prints neither a heading nor a nav link. */
 const interests = () =>
   D.interests.length
@@ -203,10 +217,10 @@ function pubItem(p, base) {
    the way the CV does instead of as one undifferentiated pile. */
 const pubList = (key, base) => {
   const items = D.publications.filter((p) => p.group === key);
-  return items.length ? `<ul class="pubs">${items.map((p) => pubItem(p, base)).join("")}</ul>` : "";
+  return items.length ? `<ol class="pubs">${items.map((p) => pubItem(p, base)).join("")}</ol>` : "";
 };
 
-/* Talks and posters. Same shape as the papers, minus links and badges —
+/* Talks and posters. Same shape as the papers, minus links and badges , 
    these are events, not artifacts anyone can download. */
 const talkList = (key) => {
   const items = D.presentations.filter((t) => t.type === key);
@@ -223,7 +237,7 @@ const talkList = (key) => {
         </li>`
     )
     .join("");
-  return `<ul class="pubs">${li}</ul>`;
+  return `<ol class="pubs">${li}</ol>`;
 };
 
 const news = () => {
@@ -238,7 +252,7 @@ const news = () => {
   return `<ul class="news">${items}</ul>`;
 };
 
-/* Dated role blocks — Experience and Teaching are the same shape.
+/* Dated role blocks, Experience and Teaching are the same shape.
    compact: heading line only. The homepage wants the trajectory at a glance;
    the CV page wants the bullets. */
 const roles = (items, compact) =>
@@ -285,13 +299,13 @@ const mentoring = () =>
           <span class="entry-when">${g.dates}</span>
         </div>
         <ul>${g.entries
-          .map((m) => `<li><strong>${m.name}</strong> &mdash; ${m.detail}</li>`)
+          .map((m) => `<li><strong>${m.name}</strong> &middot; ${m.detail}</li>`)
           .join("")}</ul>
       </div>`
     )
     .join("");
 
-/* Certifications read as name / issuer / date — the same three-part shape as a
+/* Certifications read as name / issuer / date, the same three-part shape as a
    degree, so they get the same entry treatment rather than a flat bullet list. */
 const certifications = () =>
   D.certifications
@@ -325,7 +339,7 @@ const slugId = (label) =>
 
 /* Selected research. Each entry is a figure (when the work is public), a short
    plain-language paragraph, and links. Entries with neither figure nor stats
-   still read correctly — the figure block is simply absent. */
+   still read correctly, the figure block is simply absent. */
 const researchLinks = (r, base) =>
   (r.links || []).length
     ? `<div class="pub-links">${r.links
@@ -339,7 +353,7 @@ const researchLinks = (r, base) =>
     : "";
 
 /* Three headline numbers, for a project that has results but no public figure.
-   Plain text in the page's own ink — a number is not a series, so it gets no
+   Plain text in the page's own ink, a number is not a series, so it gets no
    colour of its own. */
 const statRow = (stats) =>
   `<div class="stats">${stats
@@ -374,7 +388,7 @@ const researchList = (base) =>
     .join("");
 
 /* Public repositories. One may carry a demo and lead the section; the rest stay
-   terse — a name, what it is, what it is written in. */
+   terse, a name, what it is, what it is written in. */
 const featuredTool = (f, base) => {
   const v = f.video;
   return `
@@ -446,7 +460,7 @@ function collect(fn) {
 
    Education sits BELOW the record on purpose. Listing five institutions before
    a reader knows anything else invites "why so many places?"; reaching it after
-   the papers answers that question before it forms — he published at Sharif, at
+   the papers answers that question before it forms, he published at Sharif, at
    Dalhousie, and since. Same facts, opposite reading.
 
    Research Interests leads. Five short noun phrases are the fastest thing on the
@@ -502,7 +516,7 @@ const footer = () =>
 
 /* ---- Structured data: tells Google you are a person -------- */
 function personJsonLd() {
-  // ORCID is not in the visible link row — almost nobody clicks it — but it
+  // ORCID is not in the visible link row, almost nobody clicks it, but it
   // still belongs here: this is how a search engine ties your name to your
   // publication record. Machines read sameAs; people read the link row.
   const sameAs = [
@@ -539,7 +553,7 @@ function personJsonLd() {
         name: "University of Maryland, College Park",
         url: "https://www.umd.edu/",
       },
-      // Past institutions only, de-duplicated — the current one is `affiliation`.
+      // Past institutions only, de-duplicated, the current one is `affiliation`.
       alumniOf: [...new Set(D.education.map((e) => e.school))]
         .filter((s) => s !== "University of Maryland, College Park")
         .map((name) => ({ "@type": "CollegeOrUniversity", name })),
@@ -651,7 +665,7 @@ const homeDescription = collapse(D.profile.bio).slice(0, 300);
 fs.writeFileSync(
   path.join(__dirname, "index.html"),
   page({
-    title: `${D.profile.name} — ${D.profile.title}${D.profile.affiliation ? ", " + D.profile.affiliation : ""}`,
+    title: `${D.profile.name} | ${D.profile.title}${D.profile.affiliation ? ", " + D.profile.affiliation : ""}`,
     description: homeDescription,
     canonical: SITE_URL + "/",
     base: "",
@@ -736,7 +750,7 @@ paged.forEach((p) => {
   fs.writeFileSync(
     path.join(dir, "index.html"),
     page({
-      title: `${collapse(p.title)} — ${D.profile.name}`,
+      title: `${collapse(p.title)} | ${D.profile.name}`,
       description: collapse(p.abstract).slice(0, 300),
       canonical: `${SITE_URL}/pub/${p.slug}/`,
       base,

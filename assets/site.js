@@ -2,7 +2,7 @@
    The only JavaScript this site needs: the theme toggle.
 
    All page content is real HTML, so the site works fully with
-   JavaScript off — which is how search engines see it.
+   JavaScript off, which is how search engines see it.
 
    Dark is the default. Clicking switches to light and the choice
    is remembered. The button's visible text is handled by CSS, so
@@ -32,7 +32,7 @@
     try {
       localStorage.setItem("theme", next);
     } catch (e) {
-      /* private browsing — the toggle still works for this visit */
+      /* private browsing, the toggle still works for this visit */
     }
     label();
   });

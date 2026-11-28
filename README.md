@@ -1,12 +1,12 @@
 # mostafa-aby.github.io
 
-My personal academic website. Plain HTML — nothing to install.
+My personal academic website. Plain HTML, nothing to install.
 
 **Live:** https://mostafa-aby.github.io
 
 ---
 
-## Setup — already done
+## Setup, already done
 
 This folder is a git repo, wired to
 [github.com/mostafa-aby/mostafa-aby.github.io](https://github.com/mostafa-aby/mostafa-aby.github.io),
@@ -18,14 +18,14 @@ Two things about the git config here, so they don't surprise you:
   `mjafarian13@gmail.com`. That address is verified on your GitHub account, so
   commits link to you correctly. Note it is visible in the public commit history
   of this repo, which is the tradeoff for using a real address rather than
-  GitHub's noreply alias. This repo sets no override of its own — check with
+  GitHub's noreply alias. This repo sets no override of its own, check with
   `git config user.email`.
 - **This is the PUBLIC repo; the Typst sources live in a private one.** The
   parent folder is its own repository, private, holding `cv-typst/`,
   `resume-typst/` and `publish.sh`. It lists `website/` in its `.gitignore`, so
   the two can never swallow each other. Only the compiled PDFs cross over, and
   only because `publish.sh` copies them in. Your `.typ` sources have never been
-  published here — verified across every revision.
+  published here, verified across every revision.
 
 ### Still worth doing
 
@@ -33,7 +33,7 @@ Two things about the git config here, so they don't surprise you:
 |---|---|
 | Submit the sitemap | [Google Search Console](https://search.google.com/search-console) → add `https://mostafa-aby.github.io` → paste the verification token into `GOOGLE_SITE_VERIFICATION` in `build.js`, rebuild, push, Verify |
 | Same for Bing | [Bing Webmaster Tools](https://www.bing.com/webmasters) → import from Google, or use `BING_SITE_VERIFICATION` |
-| Get an ORCID | https://orcid.org/register — paste the URL into `ORCID` in `build.js` |
+| Get an ORCID | https://orcid.org/register, paste the URL into `ORCID` in `build.js` |
 | Tell Bing/Yandex about new pages | `node submit-indexnow.js` |
 
 ---
@@ -56,7 +56,7 @@ Live in about a minute.
 
 ## Things left to fill in
 
-Search `assets/data.js` for these — they're marked in comments:
+Search `assets/data.js` for these, they're marked in comments:
 
 - **Zenodo DOIs** for the two WASET / *IJCEE* papers, and the **DalSpace link**
   for the M.A.Sc. thesis.
@@ -64,7 +64,7 @@ Search `assets/data.js` for these — they're marked in comments:
 - **`research`** describes the three published papers. Once you know what your
   Maryland project actually is, add a fourth entry with `hidden: true` and drop
   that line when the work goes public.
-- An **ORCID** in `build.js` — see the setup table above.
+- An **ORCID** in `build.js`, see the setup table above.
 
 ---
 
@@ -79,7 +79,7 @@ group:
   group: "peer-reviewed",                // peer-reviewed | conference
   title: "Full Paper Title",
   authors: "<strong>M. Jafarian Abyaneh</strong>, V. Toufigh",
-  venues: ["Journal Name — 2026"],
+  venues: ["Journal Name, 2026"],
   status: "published",                   // published | review | revision | preprint | prep
   links: [{ label: "DOI", url: "https://doi.org/..." }],
   abstract: `Paste the real published abstract here, or leave it null.`,
@@ -89,7 +89,7 @@ group:
 `abstract: null` means no detail page is generated for that paper.
 
 **On abstracts:** none of your published papers is open access, so don't paste
-the publisher's typeset abstract — ASCE and ACI hold that copyright. What you
+the publisher's typeset abstract, ASCE and ACI hold that copyright. What you
 *can* post is your own accepted-manuscript abstract, which is your text. Every
 paper currently has `abstract: null`, so no detail pages exist yet.
 
@@ -100,12 +100,12 @@ picks the section; `pubSections` names them and sets their order:
 
 | `group` | Section on the page |
 |---|---|
-| `peer-reviewed` | Publications — journal articles and the thesis |
-| `conference` | Conference Papers — proceedings |
+| `peer-reviewed` | Publications, journal articles and the thesis |
+| `conference` | Conference Papers, proceedings |
 
 Entries render in the order you write them, so keep each group
 reverse-chronological, exactly as the CV lists them. A group with nothing in it
-prints no heading at all — which means you can add a `working` group to
+prints no heading at all, which means you can add a `working` group to
 `pubSections` before you have anything under review.
 
 ## Add a research project (the section with figures)
@@ -122,7 +122,7 @@ Entries live in `research` in `assets/data.js`:
     "A fact with a number in it.",
     "What is actually new about it.",
   ],
-  image: {                              // optional — see the rule below
+  image: {                              // optional, see the rule below
     src: "assets/img/my-figure.jpg", width: 1200, height: 618,
     alt: "What the picture shows, for a screen reader.",
     caption: `Caption, with attribution to the paper it came from.`,
@@ -133,7 +133,7 @@ Entries live in `research` in `assets/data.js`:
 ```
 
 **The figure rule:** a figure goes on this page only if the paper it comes from
-is already public **and you have the right to repost it** — open access, a
+is already public **and you have the right to repost it**, open access, a
 preprint, or a figure you regenerate yourself from your own model output. None
 of your three journal papers is open access, so their typeset figures cannot go
 here; make new ones instead. Nothing from a manuscript under review or in
@@ -168,13 +168,13 @@ list is empty right now, so neither section prints.
 
 | Page | Answers | Built from |
 |---|---|---|
-| `/` | everything — the CV itself | `homeSections()` |
+| `/` | everything, the CV itself | `homeSections()` |
 | `/cv/` | *redirect only.* Sends you to `/`, `noindex`, canonical to `/` | hard-coded stub in `build.js` |
 | `/pub/<slug>/` | one paper, its abstract, where to read it | any publication with an `abstract` |
 
 There used to be a separate `/cv/` page, and a "Selected Research" block that
 pitched the work. Both are gone. A visitor met three ways to reach roughly the
-same content — a `CV (PDF)` button, a `CV` link, and a `Full CV →` chip — and
+same content, a `CV (PDF)` button, a `CV` link, and a `Full CV →` chip, and
 had to guess which one they wanted. Now the page **is** the CV, in CV order, and
 the PDF sits in the link row for anyone who wants to print or attach it.
 
@@ -183,7 +183,7 @@ Google Search Console and may be bookmarked. It is `noindex` and canonicals to
 `/`, so the two get merged in the index instead of competing, and it is kept out
 of `sitemap.xml`.
 
-The `research` array in `data.js` is now unused — it fed the deleted Selected
+The `research` array in `data.js` is now unused, it fed the deleted Selected
 Research block. It is left in place, written and ready, in case you want that
 section back.
 
@@ -214,7 +214,7 @@ bash publish.sh
 
 Or double-click **PUBLISH.cmd**. It recompiles whatever changed, copies the PDFs
 into the site, rebuilds, and pushes every repo that changed. Safe to run any
-time — if nothing changed, it does nothing.
+time, if nothing changed, it does nothing.
 
 Give it a commit message and every repo it pushes uses that message instead of
 the dated default:
@@ -229,8 +229,8 @@ bash publish.sh "Add the Maryland advisor"
 | `--dry` | show what it would do, change nothing |
 | `--check` | also test every link (slower, needs network) |
 
-**The resume is not published.** The site offers one document — the CV, as a
-PDF — because a recruiter clicking "CV" wants the file, and two links they read
+**The resume is not published.** The site offers one document, the CV, as a
+PDF, because a recruiter clicking "CV" wants the file, and two links they read
 as synonyms only makes them choose. The two resume tracks
 (`resume-typst_Simulation_FEA.typ` for FEA/simulation roles,
 `resume-typst_ML_Data.typ` for ML/data roles) stay in the private repo and get

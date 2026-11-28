@@ -1,5 +1,5 @@
 /* ============================================================
-   LINK CHECKER  —  run:  node check-links.js
+   LINK CHECKER: run:  node check-links.js
 
    Walks every generated HTML file, collects every href/src, then:
      - resolves local links against the file system
@@ -50,7 +50,7 @@ for (const [url, pages] of links) {
 }
 
 console.log(
-  `Scanned ${files.length} HTML files — ${links.size} distinct URLs ` +
+  `Scanned ${files.length} HTML files, ${links.size} distinct URLs ` +
     `(${local.length} local, ${remote.length} external, ${mailto.length} mailto)\n`
 );
 

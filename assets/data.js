@@ -369,8 +369,10 @@ const experience = [
     points: [
       "Sign clips (MDOT SHA): lead the load testing of the aluminum clips that hold overhead highway sign panels; found that bolt yielding, not clip fracture, governs capacity.",
       "Finite element model: built an Ansys model of the bolted clip connection, with bolt pretension, validated against the tests and solved on UMD's high-performance computing cluster.",
-      "Bamboo composites: characterized the failure of bamboo scrimber and calibrated anisotropic failure models for humanoid robot and exoskeleton parts.",
-      "Robot leg loads: computed jumping and running loads on humanoid robot legs with MuJoCo simulations, as design loads for wood and bamboo leg parts.",
+      // Hidden 2026-11-27 until the project reaches a milestone / paper submission.
+      // To restore, uncomment both lines (and restore MuJoCo in skills below):
+      // "Bamboo composites: characterized the failure of bamboo scrimber and calibrated anisotropic failure models for humanoid robot and exoskeleton parts.",
+      // "Robot leg loads: computed jumping and running loads on humanoid robot legs with MuJoCo simulations, as design loads for wood and bamboo leg parts.",
     ],
   },
   {
@@ -483,9 +485,10 @@ const skills = [
   // No "Molecular Dynamics" group and no "Bayesian Optimization": both were
   // retired from the skills list. They still appear in Experience, where they
   // describe work actually done rather than a capability being advertised.
-  // Added 2026-11-27 with the CV: MuJoCo (robot leg loads), Slurm on the
-  // Zaratan cluster (sign clip FE runs), MTS TestSuite (load-frame setup).
-  { group: "Simulation &amp; Testing", items: "MuJoCo, Slurm (HPC), MTS TestSuite, 3D scanning" },
+  // Added 2026-11-27 with the CV: Slurm on the Zaratan cluster (sign clip FE runs),
+  // MTS TestSuite (load-frame setup). MuJoCo (robot leg loads) is hidden until
+  // that project reaches a milestone; restore it when uncommenting above.
+  { group: "Simulation &amp; Testing", items: "Slurm (HPC), MTS TestSuite, 3D scanning" },
   { group: "Machine Learning &amp; Data", items: "PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, SciPy" },
   // No "Methods" group: this section lists tools, and methods are what the
   // Experience and Publications sections already show. Kept out of all three

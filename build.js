@@ -454,14 +454,11 @@ function collect(fn) {
    News is the only thing here that is not CV content. It now sits second, as a
    recency signal right after the interest tags. Delete its line if you would
    rather not have it at all. */
-/* EVIDENCE FIRST. Publications lead because they are the rarest thing here:
-   nine of them, two first-author ASCE journal articles, in the first year of a
-   PhD. Most people at this stage have none.
-
-   Education sits BELOW the record on purpose. Listing five institutions before
-   a reader knows anything else invites "why so many places?"; reaching it after
-   the papers answers that question before it forms, he published at Sharif, at
-   Dalhousie, and since. Same facts, opposite reading.
+/* Experience leads ahead of Publications (matching CV order), while Education
+   sits BELOW both on purpose. Listing five institutions before a reader knows
+   anything else invites "why so many places?"; reaching it after Experience and
+   the papers answers that question before it forms, he worked and published at
+   Sharif, at Dalhousie, and since. Same facts, opposite reading.
 
    Research Interests leads. Five short noun phrases are the fastest thing on the
    page to read, and a skimmer who reads nothing else has still filed you
@@ -473,14 +470,12 @@ const homeSections = (base) =>
   collect((add) => {
     add("interests", "Research Interests", interests(), "Interests");
     // News second: the tags say what he does, News shows he is doing it now.
-    // It sits ABOVE Publications knowing two of its entries name the same two
-    // ASCE papers listed just below. That repetition is the price of putting a
-    // dated, current signal near the top; move this line back to the end of the
-    // list if the duplication starts to read as padding.
+    // Move this line back to the end of the list if the overlap with Experience
+    // and Publications starts to read as padding.
     add("news", "News", news());
+    add("experience", "Experience", experience(false));
     D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
     D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
-    add("experience", "Experience", experience(false));
     add("teaching", "Teaching", teaching());
     add("education", "Education", education());
     add("funding", "Research Funding", list(D.funding), "Funding");

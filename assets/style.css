@@ -2,7 +2,7 @@
    Palette. Change the accent in one place: --link.
    ============================================================ */
 /* Dark is the default for everyone (al-folio dark charcoal). The toggle
-   switches to light (neutral soft stone) and the choice is remembered.
+   switches to light (soft off-white) and the choice is remembered.
 
    To follow the visitor's OS setting instead, wrap the light block below in
    @media (prefers-color-scheme: light) and change its selector to
@@ -28,14 +28,14 @@
 }
 
 /* Light, applied only when the visitor picks it.
-   Neutral soft stone paper, WCAG AA >= 4.5:1 against --bg (#eaeae8) / --card (#dfdfdc):
-     text  #181818  14.7:1 / 13.3:1
-     muted #555553   6.2:1 /  5.6:1
-     link  #0056a3   6.1:1 /  5.5:1  */
+   Soft off-white paper, WCAG AA >= 4.5:1 against --bg (#f4f4f2) / --card (#eaeae7):
+     text  #181818  16.1:1 / 14.7:1
+     muted #555553   6.8:1 /  6.2:1
+     link  #0056a3   6.7:1 /  6.1:1  */
 :root[data-theme="light"] {
-  --bg:      #eaeae8;
-  --card:    #dfdfdc;
-  --rule:    #b0b0ad;
+  --bg:      #f4f4f2;
+  --card:    #eaeae7;
+  --rule:    #b8b8b4;
   --sep:     #878784;
   --text:    #181818;
   --muted:   #555553;
@@ -330,8 +330,8 @@ ol.pubs > li::marker { font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on neutral soft stone. Contrast against #eaeae8 / #dfdfdc:
-   green 5.6:1 / 5.1:1, amber 5.5:1 / 5.0:1, blue 6.1:1 / 5.5:1. */
+/* Deep inks on soft off-white. Contrast against #f4f4f2 / #eaeae7:
+   green 6.2:1 / 5.6:1, amber 6.0:1 / 5.5:1, blue 6.7:1 / 6.1:1. */
 :root[data-theme="light"] .badge-published { color: #136932; }
 :root[data-theme="light"] .badge-review    { color: #825206; }
 :root[data-theme="light"] .badge-revision  { color: #825206; }

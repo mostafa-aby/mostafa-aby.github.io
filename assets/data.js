@@ -60,7 +60,8 @@ const links = [
   // swap in the personal one then: mailto:mjafarian13@gmail.com
   { name: "Email",    url: "mailto:mjafaria@umd.edu" },
   { name: "Scholar",  url: "https://scholar.google.com/citations?user=bxRWCD4AAAAJ&hl=en" },
-  { name: "GitHub",   url: "https://github.com/mostafa-aby" },
+  // Hidden 2026-11-29 for now; uncomment to restore.
+  // { name: "GitHub",   url: "https://github.com/mostafa-aby" },
   { name: "LinkedIn", url: "https://linkedin.com/in/mostafa-aby" },
   // ONE document, and clicking it gives you that document. A recruiter clicking
   // "CV" wants the file to read, print or attach, not a web page they then have

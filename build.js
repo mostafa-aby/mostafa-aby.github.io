@@ -627,14 +627,8 @@ ${
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="${base}assets/style.css?v=${CSS_V}" />
-
-    <script type="application/ld+json">
-${jsonLd}
-    </script>
-
     <script>
-      // Apply the saved theme before first paint, so the page never flashes.
+      // Apply the saved theme before stylesheets/paint, so navigating pages never flashes.
       (function () {
         try {
           var t = localStorage.getItem("theme");
@@ -642,6 +636,11 @@ ${jsonLd}
             document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
       })();
+    </script>
+    <link rel="stylesheet" href="${base}assets/style.css?v=${CSS_V}" />
+
+    <script type="application/ld+json">
+${jsonLd}
     </script>
   </head>
 

@@ -1,20 +1,20 @@
 /* ============================================================
    Palette. Change the accent in one place: --link.
    ============================================================ */
-/* Dark is the default for everyone. The toggle switches to light and the
-   choice is remembered.
+/* Dark is the default for everyone (al-folio dark charcoal). The toggle
+   switches to light (neutral soft stone) and the choice is remembered.
 
    To follow the visitor's OS setting instead, wrap the light block below in
    @media (prefers-color-scheme: light) and change its selector to
    :root:not([data-theme="dark"]). */
 :root {
-  --bg:      #111111;
-  --text:    #e8e6e3;
-  --muted:   #a8a29e;
-  --rule:    #333333;
-  --link:    #4a9eff;
-  --sep:     #666666;
-  --card:    #191919;
+  --bg:      #1c1c1d;
+  --card:    #242528;
+  --rule:    #424246;
+  --sep:     #68686d;
+  --text:    #e8e8e8;
+  --muted:   #9e9ea4;
+  --link:    #29a9cf;
 
   color-scheme: dark;
   font-synthesis: none;
@@ -28,17 +28,27 @@
 }
 
 /* Light, applied only when the visitor picks it.
-   Contrast against #ffffff, WCAG AA needs 4.5:1 for body text:
-     text  #1c1917  16.9:1   muted #6b6560  5.3:1   link #1a56c4  6.4:1  */
+   Neutral soft stone paper, WCAG AA >= 4.5:1 against --bg (#eaeae8) / --card (#dfdfdc):
+     text  #181818  14.7:1 / 13.3:1
+     muted #555553   6.2:1 /  5.6:1
+     link  #0056a3   6.1:1 /  5.5:1  */
 :root[data-theme="light"] {
-  --bg:      #ffffff;
-  --text:    #1c1917;
-  --muted:   #6b6560;
-  --rule:    #e4e2df;
-  --link:    #1a56c4;
-  --sep:     #a8a29e;
-  --card:    #f7f6f4;
+  --bg:      #eaeae8;
+  --card:    #dfdfdc;
+  --rule:    #b0b0ad;
+  --sep:     #878784;
+  --text:    #181818;
+  --muted:   #555553;
+  --link:    #0056a3;
   color-scheme: light;
+}
+
+:root[data-theme="light"] #theme-toggle,
+:root[data-theme="light"] .stat,
+:root[data-theme="light"] figure.fig img,
+:root[data-theme="light"] video.demo,
+:root[data-theme="light"] header.masthead img.avatar {
+  box-shadow: none;
 }
 
 * { box-sizing: border-box; }
@@ -88,6 +98,7 @@ body {
 /* ---------- Typography ---------- */
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 h1, h2, h3, h4 { color: var(--text); font-weight: 700; }
 
@@ -311,19 +322,20 @@ ol.pubs > li::marker { font-size: .92rem; }
   vertical-align: 1.5px;
   border: 1px solid currentColor;
 }
-/* Bright inks on the dark default. Contrast against #111:
-   green 9.7:1, amber 11.4:1, blue 6.3:1, all well past AA. */
+/* Bright inks on dark charcoal default. Contrast against #1c1c1d / #242528:
+   green 9.8:1 / 8.8:1, amber 10.2:1 / 9.2:1, cyan 6.2:1 / 5.6:1. */
 .badge-published { color: #4ade80; }
 .badge-review    { color: #fbbf24; }
 .badge-revision  { color: #fbbf24; }
-.badge-preprint  { color: #60a5fa; }
+.badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on white. Contrast: green 4.9:1, amber 4.6:1, blue 6.9:1. */
-:root[data-theme="light"] .badge-published { color: #15803d; }
-:root[data-theme="light"] .badge-review    { color: #92620a; }
-:root[data-theme="light"] .badge-revision  { color: #92620a; }
-:root[data-theme="light"] .badge-preprint  { color: #1d4ed8; }
+/* Deep inks on neutral soft stone. Contrast against #eaeae8 / #dfdfdc:
+   green 5.6:1 / 5.1:1, amber 5.5:1 / 5.0:1, blue 6.1:1 / 5.5:1. */
+:root[data-theme="light"] .badge-published { color: #136932; }
+:root[data-theme="light"] .badge-review    { color: #825206; }
+:root[data-theme="light"] .badge-revision  { color: #825206; }
+:root[data-theme="light"] .badge-preprint  { color: #0056a3; }
 
 /* ---------- Selected research ----------
    The only section with pictures, so it gets the only card-ish treatment on
@@ -499,7 +511,22 @@ footer {
 
 /* ---------- Print: give them a clean paper version ---------- */
 @media print {
+  :root,
+  :root[data-theme="light"] {
+    --bg:    #fff;
+    --text:  #000;
+    --muted: #444;
+    --rule:  #ccc;
+    --sep:   #666;
+    --link:  #000;
+    --card:  #fff;
+    color-scheme: light;
+  }
   #theme-toggle { display: none; }
   body { background: #fff; color: #000; }
-  a { color: #000; }
+  a, .pub-title a { color: #000; }
+  .badge-published { color: #136932; }
+  .badge-review,
+  .badge-revision  { color: #825206; }
+  .badge-preprint  { color: #0056a3; }
 }

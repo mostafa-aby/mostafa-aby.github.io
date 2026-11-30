@@ -2,7 +2,7 @@
    Palette. Change the accent in one place: --link.
    ============================================================ */
 /* Dark is the default for everyone (al-folio dark charcoal). The toggle
-   switches to light (soft off-white) and the choice is remembered.
+   switches to light (clean soft white) and the choice is remembered.
 
    To follow the visitor's OS setting instead, wrap the light block below in
    @media (prefers-color-scheme: light) and change its selector to
@@ -28,18 +28,18 @@
 }
 
 /* Light, applied only when the visitor picks it.
-   Soft off-white paper, WCAG AA >= 4.5:1 against --bg (#f4f4f2) / --card (#eaeae7):
-     text  #181818  16.1:1 / 14.7:1
-     muted #555553   6.8:1 /  6.2:1
-     link  #0056a3   6.7:1 /  6.1:1  */
+   Clean soft white paper, WCAG AA >= 4.5:1 against --bg (#fcfcfc) / --card (#f2f2f0):
+     text  #141414  18.0:1 / 16.4:1
+     muted #4c4c4a   8.4:1 /  7.7:1
+     link  #0066cc   5.4:1 /  5.0:1  */
 :root[data-theme="light"] {
-  --bg:      #f4f4f2;
-  --card:    #eaeae7;
-  --rule:    #b8b8b4;
-  --sep:     #878784;
-  --text:    #181818;
-  --muted:   #555553;
-  --link:    #0056a3;
+  --bg:      #fcfcfc;
+  --card:    #f2f2f0;
+  --rule:    #b0b0ac;
+  --sep:     #767673;
+  --text:    #141414;
+  --muted:   #4c4c4a;
+  --link:    #0066cc;
   color-scheme: light;
 }
 
@@ -110,6 +110,16 @@ h2 {
   padding-bottom: 3px;
 }
 
+section > h3 {
+  margin: 1.25rem 0 .45rem;
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+section > h2 + h3 { margin-top: .7rem; }
+
 p { margin: .4rem 0; }
 
 .muted { color: var(--muted); }
@@ -150,7 +160,7 @@ header.masthead .identity { flex: 1 1 300px; }
    one undifferentiated mass. Raise the line-height and these must follow. */
 header.masthead .identity p {
   max-width: 38rem;
-  margin: 1.75rem 0;
+  margin: 1.2rem 0 1.75rem;
   line-height: 1.62;
 }
 
@@ -193,7 +203,12 @@ header.masthead h1 {
   line-height: 1.25;
 }
 
-.subtitle { color: var(--muted); margin-bottom: .75rem; }
+.subtitle {
+  color: var(--muted);
+  padding-bottom: .75rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
 
 /* A flex row with icons (from Mojtaba's site, 2026-11-27), so the space on each
    side of every dot is the same, and each icon clearly belongs to its word. */
@@ -330,12 +345,29 @@ ol.pubs > li::marker { font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on soft off-white. Contrast against #f4f4f2 / #eaeae7:
-   green 6.2:1 / 5.6:1, amber 6.0:1 / 5.5:1, blue 6.7:1 / 6.1:1. */
-:root[data-theme="light"] .badge-published { color: #136932; }
-:root[data-theme="light"] .badge-review    { color: #825206; }
-:root[data-theme="light"] .badge-revision  { color: #825206; }
-:root[data-theme="light"] .badge-preprint  { color: #0056a3; }
+/* Pastel pills in light mode. Contrast of ink on pill:
+   green 4.6:1, amber 5.0:1, blue 5.1:1, prep 7.7:1. */
+:root[data-theme="light"] .badge-published {
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+:root[data-theme="light"] .badge-review,
+:root[data-theme="light"] .badge-revision {
+  color: #a84c08;
+  background: #fef0c3;
+  border-color: #f59e0b;
+}
+:root[data-theme="light"] .badge-preprint {
+  color: #0369a1;
+  background: #daf0fe;
+  border-color: #38bdf8;
+}
+:root[data-theme="light"] .badge-prep {
+  color: var(--muted);
+  background: var(--card);
+  border-color: var(--rule);
+}
 
 /* ---------- Selected research ----------
    The only section with pictures, so it gets the only card-ish treatment on
@@ -525,8 +557,13 @@ footer {
   #theme-toggle { display: none; }
   body { background: #fff; color: #000; }
   a, .pub-title a { color: #000; }
-  .badge-published { color: #136932; }
+  .badge-published,
+  :root[data-theme="light"] .badge-published { color: #15803d; background: transparent; border-color: currentColor; }
   .badge-review,
-  .badge-revision  { color: #825206; }
-  .badge-preprint  { color: #0056a3; }
+  .badge-revision,
+  :root[data-theme="light"] .badge-review,
+  :root[data-theme="light"] .badge-revision  { color: #a84c08; background: transparent; border-color: currentColor; }
+  .badge-preprint,
+  :root[data-theme="light"] .badge-preprint  { color: #0369a1; background: transparent; border-color: currentColor; }
+  :root[data-theme="light"] .badge-prep      { color: #444; background: transparent; border-color: currentColor; }
 }

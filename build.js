@@ -203,10 +203,13 @@ function pubItem(p, base) {
   const linkLine = parts.length
     ? `<div class="pub-links">${parts.join(`<span class="sep"> &middot; </span>`)}</div>`
     : "";
+  // Already-published items under Publications / Conference Papers do not need a
+  // redundant PUBLISHED pill; keep badges on Working Papers & Under Review.
+  const statusBadge = p.status === "published" && p.group !== "working" ? "" : badge(p.status);
 
   return `
         <li>
-          <div class="pub-title">${titleHtml}${badge(p.status)}</div>
+          <div class="pub-title">${titleHtml}${statusBadge}</div>
           <div class="pub-authors">${p.authors}</div>
           <div class="pub-venue">${p.venues.join(" &middot; ")}${note}</div>
           ${linkLine}
@@ -220,14 +223,15 @@ const pubList = (key, base) => {
   return items.length ? `<ol class="pubs">${items.map((p) => pubItem(p, base)).join("")}</ol>` : "";
 };
 
-/* Talks and posters. Same shape as the papers, minus links and badges , 
-   these are events, not artifacts anyone can download. */
-const talkList = (key) => {
-  const items = D.presentations.filter((t) => t.type === key);
-  if (!items.length) return "";
-  const li = items
-    .map(
-      (t) => `
+/* Talks and posters, merged into one Presentations section with <h3>
+   subheadings from talkSections ("Conference", "Workshop"). Any entry whose
+   type does not match talkSections (e.g. a general Research Day poster) still
+   renders under Presentations so nothing is hidden. */
+const talkItems = (items) =>
+  items.length
+    ? `<ol class="pubs">${items
+        .map(
+          (t) => `
         <li>
           <div class="pub-title">${t.title}</div>
           <div class="pub-authors">${t.authors}</div>
@@ -235,9 +239,23 @@ const talkList = (key) => {
             t.note ? ` <span class="muted">(${t.note})</span>` : ""
           }</div>
         </li>`
-    )
-    .join("");
-  return `<ol class="pubs">${li}</ol>`;
+        )
+        .join("")}</ol>`
+    : "";
+
+const presentationsList = () => {
+  if (!D.presentations.length) return "";
+  const blocks = D.talkSections
+    .map((g) => {
+      const items = D.presentations.filter((t) => t.type === g.key);
+      return items.length ? `<h3>${g.title}</h3>${talkItems(items)}` : "";
+    })
+    .filter(Boolean);
+  const other = D.presentations.filter(
+    (t) => !D.talkSections.some((g) => g.key === t.type)
+  );
+  if (other.length) blocks.push(talkItems(other));
+  return blocks.join("");
 };
 
 const news = () => {
@@ -474,16 +492,16 @@ const homeSections = (base) =>
     // and Publications starts to read as padding.
     add("news", "News", news());
     add("experience", "Experience", experience(false));
-    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
-    D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
-    add("teaching", "Teaching", teaching());
     add("education", "Education", education());
+    add("skills", "Technical Skills", skills(), "Skills");
+    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
+    add("presentations", "Presentations", presentationsList(), "Presentations");
+    add("teaching", "Teaching", teaching());
+    add("awards", "Honors and Awards", list(D.awards), "Awards");
     add("funding", "Research Funding", list(D.funding), "Funding");
     add("mentoring", "Mentoring", mentoring());
-    add("awards", "Honors and Awards", list(D.awards), "Awards");
     add("code", "Code", codeList(base));
-    // Skills before Certifications: six MOOCs should not outrank the tools.
-    add("skills", "Technical Skills", skills(), "Skills");
+    // Certifications after the core record: MOOCs should not outrank skills or papers.
     add("certifications", "Certifications", certifications(), "Certifications");
     add("affiliations", "Professional Affiliations", list(D.affiliations), "Affiliations");
     // Test Scores removed: he is already admitted, so the GRE can no longer

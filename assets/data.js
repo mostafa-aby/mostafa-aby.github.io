@@ -215,13 +215,11 @@ const publications = [
 ];
 
 /* The publication sections, in the order they appear on the page.
-   Same split, same names as the CV. Add a "working" group here the day you
-   have something under review:
-     { key: "working", title: "Working Papers &amp; Under Review", short: "Working Papers" },
-   A group with nothing in it prints no heading at all, so you can add the line
-   before you have the paper. */
+   Same split, same names as the CV, plus Working Papers & Under Review
+   (empty until a paper is under review; empty groups print no heading). */
 const pubSections = [
   { key: "peer-reviewed", title: "Publications", short: "Publications" },
+  { key: "working", title: "Working Papers &amp; Under Review", short: "Working Papers" },
   { key: "conference", title: "Conference Papers", short: "Conference" },
 ];
 
@@ -249,11 +247,11 @@ const presentations = [
   },
 ];
 
-/* One section, named as on the CV. Split it the day there are conference
-   talks as well:
-     { key: "conference", title: "Conference Presentations", short: "Talks" }, */
+/* Merged into one Presentations section in build.js, with <h3> subheadings
+   for "Conference" and "Workshop" when entries use those types. */
 const talkSections = [
-  { key: "presentation", title: "Presentations", short: "Presentations" },
+  { key: "conference", title: "Conference" },
+  { key: "workshop", title: "Workshop" },
 ];
 
 /* News is for things that are not already listed elsewhere on the page, or that

@@ -4,7 +4,7 @@
    All page content is real HTML, so the site works fully with
    JavaScript off, which is how search engines see it.
 
-   Dark is the default. Clicking switches to light and the choice
+   Light is the default. Clicking switches to dark and the choice
    is remembered. The button's visible text is handled by CSS, so
    it is already correct before this file runs; this only wires up
    the click and keeps the screen-reader label in sync.
@@ -16,7 +16,7 @@
   if (!btn) return;
 
   function current() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function label() {

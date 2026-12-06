@@ -437,7 +437,9 @@ const teaching = [
     location: "College Park, MD",
     dates: "Aug. 2026 - Dec. 2026",
     points: [
-      "Structural testing labs: led undergraduate students through instrumentation, data acquisition, and shake-table tests.",
+      "Structural testing labs: led undergraduate students through instrumentation and data acquisition.",
+      // Shake-table tests hidden 2026-12-06 (same as the CV). Once he runs them, use:
+      // "Structural testing labs: led undergraduate students through instrumentation, data acquisition, and shake-table tests.",
     ],
   },
 ];

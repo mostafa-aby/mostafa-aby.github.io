@@ -432,12 +432,12 @@ const experience = [
 const teaching = [
   // Same wording as the CV Teaching section (added 2026-12-06).
   {
-    role: "Graduate Teaching Assistant",
+    role: "Teaching Assistant in ENCE-444 Experimental Methods in Geotechnical Structural Engineering",
     org: "University of Maryland, College Park",
     location: "College Park, MD",
     dates: "Aug. 2026 - Dec. 2026",
     points: [
-      "ENCE444 Experimental Methods in Geotechnical Structural Engineering<ul><li>Ran the undergraduate structural testing labs, from instrumentation and data acquisition to shake-table tests.</li></ul>",
+      "Structural testing labs: led undergraduate students through instrumentation, data acquisition, and shake-table tests.",
     ],
   },
 ];

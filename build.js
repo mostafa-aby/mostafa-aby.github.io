@@ -495,7 +495,7 @@ const homeSections = (base) =>
     add("education", "Education", education());
     add("skills", "Technical Skills", skills(), "Skills");
     D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
-    add("presentations", "Presentations", presentationsList(), "Presentations");
+    add("presentations", "Research Presentations", presentationsList(), "Presentations");
     add("teaching", "Teaching", teaching());
     add("awards", "Honors and Awards", list(D.awards), "Awards");
     add("funding", "Research Funding", list(D.funding), "Funding");

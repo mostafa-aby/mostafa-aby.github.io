@@ -429,7 +429,18 @@ const experience = [
      dates: "Sep. 2026 - Dec. 2026",
      points: ["<strong>Course Name</strong>, what you actually did."],
    },                                                                        */
-const teaching = [];
+const teaching = [
+  // Same wording as the CV Teaching section (added 2026-12-06).
+  {
+    role: "Graduate Teaching Assistant",
+    org: "University of Maryland, College Park",
+    location: "College Park, MD",
+    dates: "Aug. 2026 - Dec. 2026",
+    points: [
+      "ENCE444 Experimental Methods in Geotechnical Structural Engineering<ul><li>Ran the undergraduate structural testing labs, from instrumentation and data acquisition to shake-table tests.</li></ul>",
+    ],
+  },
+];
 
 const education = [
   { degree: "Ph.D. in Civil Engineering", school: "University of Maryland, College Park", dates: "2026 - Present", note: `Advisor: Prof. Yunfeng Zhang · Structural Engineering Laboratory` },

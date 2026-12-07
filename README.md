@@ -127,7 +127,7 @@ Entries live in `research` in `assets/data.js`:
     alt: "What the picture shows, for a screen reader.",
     caption: `Caption, with attribution to the paper it came from.`,
   },
-  stats: [{ value: "4.0", label: "GPA" }],  // optional
+  stats: [{ value: "2", label: "Journal papers" }],  // optional
   links: [{ label: "Paper", url: "https://doi.org/..." }],
 },
 ```

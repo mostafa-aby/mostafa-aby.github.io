@@ -19,7 +19,8 @@ const profile = {
   // and two master's degrees in the opening paragraph invites "why so many
   // places?" before anyone has read a word about the research. The Education
   // section further down still lists every one of them, in date order, where
-  // the context answers the question instead of raising it.
+  // the context answers the question instead of raising it. (Since 2026-12-07
+  // the UConn Ph.D. is hidden from Education too, at his request.)
   //
   // To put it back, paste this at the end of `bio`:
   //   Before Maryland I spent a year of doctoral research at the University of
@@ -446,8 +447,10 @@ const teaching = [
 
 const education = [
   { degree: "Ph.D. in Civil Engineering", school: "University of Maryland, College Park", dates: "2026 - Present", note: `Advisor: Prof. Yunfeng Zhang · Structural Engineering Laboratory` },
-  { degree: "Ph.D. in Civil / Structural Engineering", school: "University of Connecticut", dates: "2024 - 2025", note: "GPA 4.0/4.0 · Constitutive modeling of composite and soft materials" },
-  { degree: "M.A.Sc. in Civil Engineering", school: "Dalhousie University", dates: "2017 - 2020", note: "GPA 3.4/4.0 · Thesis: Numerical modeling of concrete-filled fiber-reinforced polymer piles" },
+  // UConn Ph.D. hidden 2026-12-07 at his request; to restore, uncomment the next line.
+  // { degree: "Ph.D. in Civil / Structural Engineering", school: "University of Connecticut", dates: "2024 - 2025", note: "Constitutive modeling of composite and soft materials" },
+  // GPAs hidden 2026-12-07; to restore, put "GPA 3.4/4.0 · " back at the start of the Dalhousie note (UConn: "GPA 4.0/4.0 · ").
+  { degree: "M.A.Sc. in Civil Engineering", school: "Dalhousie University", dates: "2017 - 2020", note: "Thesis: Numerical modeling of concrete-filled fiber-reinforced polymer piles" },
   { degree: "M.Sc. in Civil / Structural Engineering", school: "Sharif University of Technology", dates: "2014 - 2017", note: "Thesis: Constitutive modeling of brittle materials under triaxial compression" },
   { degree: "B.Sc. in Civil Engineering", school: "Iran University of Science and Technology", dates: "2010 - 2014", note: "" },
 ];

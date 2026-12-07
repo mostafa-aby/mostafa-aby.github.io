@@ -221,7 +221,7 @@ const publications = [
 const pubSections = [
   { key: "peer-reviewed", title: "Publications", short: "Publications" },
   { key: "working", title: "Working Papers &amp; Under Review", short: "Working Papers" },
-  { key: "conference", title: "Conference Papers", short: "Conference" },
+  { key: "conference", title: "Conference Proceedings", short: "Conference" },
 ];
 
 /* Talks and posters, kept apart from the publication list, as in the CV.

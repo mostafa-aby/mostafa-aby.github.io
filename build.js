@@ -203,7 +203,7 @@ function pubItem(p, base) {
   const linkLine = parts.length
     ? `<div class="pub-links">${parts.join(`<span class="sep"> &middot; </span>`)}</div>`
     : "";
-  // Already-published items under Publications / Conference Papers do not need a
+  // Already-published items under Publications / Conference Proceedings do not need a
   // redundant PUBLISHED pill; keep badges on Working Papers & Under Review.
   const statusBadge = p.status === "published" && p.group !== "working" ? "" : badge(p.status);
 

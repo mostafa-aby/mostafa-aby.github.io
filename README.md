@@ -101,7 +101,7 @@ picks the section; `pubSections` names them and sets their order:
 | `group` | Section on the page |
 |---|---|
 | `peer-reviewed` | Publications, journal articles and the thesis |
-| `conference` | Conference Papers, proceedings |
+| `conference` | Conference Proceedings |
 
 Entries render in the order you write them, so keep each group
 reverse-chronological, exactly as the CV lists them. A group with nothing in it

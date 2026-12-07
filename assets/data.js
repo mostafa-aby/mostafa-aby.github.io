@@ -260,9 +260,11 @@ const talkSections = [
 const news = [
   { date: "2026-11-18", text: `Presented a poster on aluminum sign clips for overhead highway signs at CEE Research Day (Fall 2026 Board of Visitors Meeting), University of Maryland.` },
   { date: "2026-01-01", text: `Started my Ph.D. in civil engineering at the University of Maryland, College Park, with Prof. Yunfeng Zhang.` },
-  { date: "2024-09-01", text: `Began doctoral research at the University of Connecticut on composite constitutive modeling.` },
-  { date: "2020-08-01", text: `Paper on concrete-filled FRP tube piles in sand published in the <em>ASCE International Journal of Geomechanics</em>.` },
-  { date: "2018-08-01", text: `Paper on softening behavior and volumetric deformation of rocks published in the <em>ASCE International Journal of Geomechanics</em>.` },
+  // Hidden 2026-12-07 at his request: UConn (hidden from Education the same day)
+  // and the two old papers (already dated in Publications). To restore, uncomment:
+  // { date: "2024-09-01", text: `Began doctoral research at the University of Connecticut on composite constitutive modeling.` },
+  // { date: "2020-08-01", text: `Paper on concrete-filled FRP tube piles in sand published in the <em>ASCE International Journal of Geomechanics</em>.` },
+  // { date: "2018-08-01", text: `Paper on softening behavior and volumetric deformation of rocks published in the <em>ASCE International Journal of Geomechanics</em>.` },
 ];
 
 /* ---- Selected research -------------------------------------------------

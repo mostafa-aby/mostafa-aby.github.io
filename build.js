@@ -102,7 +102,11 @@ const badge = (status) =>
 const fmtDate = (iso) => {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  // "Nov. 2026", with the dot, the way the CV and every other date on the site
+  // write it. May has no dot because it is not shortened.
+  return d
+    .toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+    .replace(/^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec) /, "$1. ");
 };
 
 const paragraphs = (text) =>
@@ -126,6 +130,23 @@ const ICONS = {
 };
 
 /* ---- Section renderers ------------------------------------ */
+/* The photo shows at 250 x 375 (130 x 195 on phones), but the master is
+   2331 x 3496 and 1.46 MB. srcset lets each screen fetch the smallest copy that
+   is still sharp for it (1125 px covers a 4x screen); the full file stays as the
+   fallback. Copies are made by photo-sizes.py next to profile.jpg:
+   profile-500.jpg, profile-750.jpg, profile-1125.jpg. A missing copy is skipped. */
+const PHOTO_WIDTHS = [500, 750, 1125];
+function avatarSrcset(base) {
+  const img = D.profile.image;
+  const dot = img.lastIndexOf(".");
+  const copies = PHOTO_WIDTHS.map((w) => [img.slice(0, dot) + "-" + w + img.slice(dot), w]).filter(
+    ([f]) => fs.existsSync(path.join(__dirname, f))
+  );
+  if (!copies.length) return "";
+  const list = copies.map(([f, w]) => `${base}${f} ${w}w`).join(", ");
+  return ` srcset="${list}" sizes="(max-width: 560px) 130px, 250px"`;
+}
+
 function masthead(base) {
   const linkHtml = D.links
     .map((l, i) => {
@@ -146,7 +167,7 @@ function masthead(base) {
 
   return `
     <header class="masthead">
-      <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="250" height="375">
+      <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="250" height="375">
       <div class="identity">
         <h1>${D.profile.name}</h1>
         <div class="subtitle">${D.profile.title}${
@@ -273,6 +294,15 @@ const news = () => {
 /* Dated role blocks, Experience and Teaching are the same shape.
    compact: heading line only. The homepage wants the trajectory at a glance;
    the CV page wants the bullets. */
+/* "University of Maryland, College Park · College Park, MD" said the city twice
+   and left "MD" alone on a line on phones. When the organization's name already
+   holds the city, the place is left out. */
+const orgPlace = (e) => {
+  if (!e.location) return "";
+  const city = e.location.split(",")[0].trim();
+  return city && e.org.includes(city) ? "" : ` &middot; ${e.location}`;
+};
+
 const roles = (items, compact) =>
   items
     .map(
@@ -282,7 +312,7 @@ const roles = (items, compact) =>
           <span class="entry-role">${e.role}</span>
           <span class="entry-when">${e.dates}</span>
         </div>
-        <div class="entry-org">${e.org} &middot; ${e.location}</div>
+        <div class="entry-org">${e.org}${orgPlace(e)}</div>
         ${compact ? "" : `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`}
       </div>`
     )
@@ -625,11 +655,18 @@ ${
     <meta property="og:title" content="${attr(title)}" />
     <meta property="og:description" content="${attr(description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:image" content="${SITE_URL}/${D.profile.image}" />
+    <meta property="og:image" content="${SITE_URL}/${D.profile.shareImage || D.profile.image}" />${
+      D.profile.shareImage
+        ? `
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="${attr(D.profile.name)}" />`
+        : ""
+    }
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${attr(title)}" />
     <meta name="twitter:description" content="${attr(description)}" />
-    <meta name="twitter:image" content="${SITE_URL}/${D.profile.image}" />
+    <meta name="twitter:image" content="${SITE_URL}/${D.profile.shareImage || D.profile.image}" />
 
     <!-- Favicon. Was an emoji data-URI (🏗️), which drew differently on every
          operating system, said "construction site" rather than computational

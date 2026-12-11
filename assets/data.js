@@ -15,6 +15,11 @@ const profile = {
   // word that tells a search engine (and a human) which one you are.
   affiliation: "University of Maryland",
   image: "assets/profile.jpg",
+  // The picture apps show when someone shares the site link (og:image). Apps
+  // crop the middle of it, wide on LinkedIn and Facebook, square on X and chat
+  // apps, so the tall photo lost the forehead. A square headshot keeps the whole
+  // face in both shapes (2026-12-11). Remake it with photo-sizes.py.
+  shareImage: "assets/profile-share.jpg",
   // The prior-institutions sentence is parked below, not deleted. Naming UConn
   // and two master's degrees in the opening paragraph invites "why so many
   // places?" before anyone has read a word about the research. The Education
@@ -334,7 +339,7 @@ const research = [
     hidden: true,
     title: "Randomized composite microstructures under damage",
     status: "prep",
-    hook: "A carbon-fibre composite is never twice the same at the fibre scale. A model that ignores that predicts a part that does not exist.",
+    hook: "A carbon-fiber composite is never twice the same at the fiber scale. A model that ignores that predicts a part that does not exist.",
     points: [
       "Finite element simulation of the elastic-plastic response of randomized <strong>CFRP representative volume elements</strong>, including damage initiation and evolution.",
       "A Python pipeline generates geometry, mesh, and stochastic parameter sets, so hundreds of realizations run as one batch.",
@@ -458,7 +463,7 @@ const education = [
 ];
 
 /* Honors and Awards. Emptied 2026-09-06 to match the CV: its single entry was
-   an NSERC grant to the lab, which is not a personal honour. An empty array
+   an NSERC grant to the lab, which is not a personal honor. An empty array
    prints no heading at all, so the section simply is not there. The Dalhousie
    education entry still records the funding, which is where it reads as fact
    rather than as an accolade. */
@@ -488,7 +493,7 @@ const certifications = [
   { name: "Python for Data Science and AI", issuer: "IBM on Coursera", date: "Sep. 2020" },
 ];
 
-/* Standardised test scores. On the CV page only, never the homepage.
+/* Standardized test scores. On the CV page only, never the homepage.
    Delete the entry (leave the array empty) once you are past the point where
    anyone asks, for a postdoc or an industry role, nobody does. */
 /* Emptied 2026-09-06. Restore by pasting the entry back:

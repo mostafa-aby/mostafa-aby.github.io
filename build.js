@@ -169,7 +169,7 @@ const topbar = (home) =>
       <button id="theme-toggle" type="button">
         <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
       </button>
-      ${cvLink(home, "btn btn-main btn-small")}
+      ${cvLink(home, "btn btn-light btn-small")}
     </div></div>`;
 
 /* The buttons and text links (2026-12-25). A link that leaves the site

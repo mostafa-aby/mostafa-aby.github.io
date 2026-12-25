@@ -12,7 +12,7 @@
   --text:    #171a1d;
   --body:    #3e4449;
   --muted:   #5f656a;
-  --navy:    #18324a;   /* panels, main button, links */
+  --navy:    #18324a;   /* top bar, panels, main button, links */
   --link:    #18324a;
   --section: #18324a;   /* the line between sections, stronger than the lines inside them */
   --on-navy:       #ffffff;
@@ -102,8 +102,8 @@ strong { font-weight: 600; }
 /* ---------- Top bar ---------- */
 .topbar {
   z-index: 10;
-  background: var(--bg);
-  border-bottom: 2px solid var(--section);   /* the same line as between the sections */
+  background: var(--navy);
+  border-bottom: 1px solid var(--on-navy-line);   /* shows where a navy panel slides under the bar */
 }
 .topbar-in {
   max-width: 1200px;
@@ -113,27 +113,27 @@ strong { font-weight: 600; }
   align-items: center;
   gap: 1rem;
 }
-.brand { margin-right: auto; color: var(--text); white-space: nowrap; }
+.brand { margin-right: auto; color: var(--on-navy); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
-.brand-role { display: block; margin-top: 2px; color: var(--muted); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* no capitals: they would turn Ph.D. into PH.D. */
+.brand-role { display: block; margin-top: 2px; color: var(--on-navy-body); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* no capitals: they would turn Ph.D. into PH.D. */
 .topnav { display: flex; gap: 1.5rem; font-size: .92rem; font-weight: 500; }
-.topnav a { color: var(--text); padding: .4rem 0; white-space: nowrap; }
-.topnav a:hover { color: var(--link); }
+.topnav a { color: var(--on-navy); padding: .4rem 0; white-space: nowrap; }
+.topbar a:focus-visible, .topbar button:focus-visible { outline-color: var(--on-navy); }
 
 #theme-toggle {
   flex: none;
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid #8ea1b3;
   border-radius: 50%;
   background: transparent;
-  color: var(--text);
+  color: var(--on-navy);
   font: 1.05rem/1 var(--sans);
   cursor: pointer;
 }
-#theme-toggle:hover { border-color: var(--link); }
+#theme-toggle:hover { border-color: var(--on-navy); }
 #theme-toggle .when-dark { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-light { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }

@@ -1,0 +1,618 @@
+/* ============================================================
+   Palette. Change the accent in one place: --link.
+   ============================================================ */
+/* Light is the default for everyone (clean soft white). The toggle
+   switches to dark (al-folio dark charcoal) and the choice is remembered.
+
+   To follow the visitor's OS setting instead, wrap the dark block below in
+   @media (prefers-color-scheme: dark) and change its selector to
+   :root:not([data-theme="light"]). */
+/* Clean soft white paper, WCAG AA >= 4.5:1 against --bg (#fcfcfc) / --card (#f2f2f0):
+     text  #141414  18.0:1 / 16.4:1
+     muted #4c4c4a   8.4:1 /  7.7:1
+     link  #0066cc   5.4:1 /  5.0:1  */
+:root {
+  --bg:      #fcfcfc;
+  --card:    #f2f2f0;
+  --rule:    #b0b0ac;
+  --line:    #a0a09c;   /* dividing lines: a step clearer than box borders */
+  --sep:     #767673;
+  --text:    #141414;
+  --muted:   #4c4c4a;
+  --link:    #0066cc;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Dark, applied only when the visitor picks it (al-folio dark charcoal). */
+:root[data-theme="dark"] {
+  --bg:      #1c1c1d;
+  --card:    #242528;
+  --rule:    #424246;
+  --line:    #5c5c62;
+  --sep:     #68686d;
+  --text:    #e8e8e8;
+  --muted:   #9e9ea4;
+  --link:    #29a9cf;
+  color-scheme: dark;
+}
+
+#theme-toggle,
+.stat,
+figure.fig img,
+video.demo,
+header.masthead img.avatar {
+  box-shadow: none;
+}
+
+* { box-sizing: border-box; }
+
+html, body { width: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color .15s ease, color .15s ease;
+}
+
+/* The page column. 1120px, not the full window: on a wide monitor an uncapped
+   line of 17px text runs past 200 characters, and the eye loses its place
+   returning to the start of the next line. On wide screens the section titles
+   take the left 220px of it (under the photo) and the text the rest. */
+.container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Reading measure. The page column is right for STRUCTURE, publication
+   entries, news with its date gutter, roles with right-aligned dates, all of
+   which want room. Running PROSE does not: at 17px the full column is ~120
+   characters and comfortable prose is 65-75. So prose gets its own narrower
+   measure while the page keeps its width. */
+:root { --measure: 34rem; }   /* rem, so it is the same width everywhere */
+
+/* Only PARAGRAPHS take the reading measure (an abstract). Bullets take the
+   full column (Mojtaba's rule, adopted 2026-11-27): the experience bullets are
+   now one or two lines each, a one-line entry has no return sweep to protect,
+   and capping them only forced a wrap with half the column empty beside it. */
+.abstract p {
+  max-width: var(--measure);
+}
+
+/* A skills row is NOT prose. It is a labelled, comma-separated list that gets
+   scanned, not read line by line, so the 65-75 character rule does not apply,
+   and capping it made lines wrap in the middle with half the column standing
+   empty beside them. It runs the full width like the headings above it. */
+.skill-row { max-width: none; }
+
+/* ---------- Typography ---------- */
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+h1, h2, h3, h4 { color: var(--text); font-weight: 700; }
+
+h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-top: 2.6rem;
+  margin-bottom: .5rem;
+  padding-bottom: 3px;
+}
+
+section > h3 {
+  margin: 1.25rem 0 .45rem;
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+section > h2 + h3 { margin-top: .7rem; }
+
+p { margin: .4rem 0; }
+
+.muted { color: var(--muted); }
+
+/* ---------- Header ---------- */
+header.masthead {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+header.masthead img.avatar {
+  width: 220px;
+  height: 330px;         /* 2:3, the source photo's own ratio */
+  object-fit: cover;
+  /* The source is composed at 2:3 and the box is 2:3, so cover shows the whole
+     frame and centre is centre. The old 22% existed only to pull a badly
+     framed photo up; it would now crop the top of the head. */
+  object-position: 50% 50%;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+header.masthead .identity { flex: 1 1 300px; }
+
+/* RULE for every gap in this block: the space BETWEEN two blocks must beat the
+   space between lines INSIDE one, or the reader cannot tell where a block ends.
+   The text runs to the same right edge as the line above it and the boxes below. */
+header.masthead .identity p { margin: 1.2rem 0; line-height: 1.62; }
+header.masthead .identity p.statement { font-size: 1.22rem; font-weight: 600; line-height: 1.42; }
+
+header.masthead h1 {
+  margin: 0 0 4px 0;
+  font-size: 2.3rem;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+/* Title and place. Each part carries its dot in the space before it, and that
+   space is cut off at the start of a line, so the dot shows only between two
+   parts on one line and is never left alone at a line end. */
+.subtitle {
+  color: var(--muted);
+  padding-bottom: .75rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.subtitle .parts { margin-left: -.8em; }
+.subtitle .parts span { display: inline-block; position: relative; padding-left: .8em; }
+.subtitle .parts span::before { content: "\B7"; position: absolute; left: .15em; }
+
+/* The links under the name and in Contact: one outlined box each, icon beside its
+   word (the word says what the Scholar and CV marks are). All boxes look the
+   same; the order says what matters most. */
+.linkrow { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; font-size: .95rem; }
+.linkrow a {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  padding: .6rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.linkrow a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+.linkrow svg { width: 1.05em; height: 1.05em; flex: none; }
+
+/* Jumping to a section should not park its heading flush against the edge. */
+section[id] { scroll-margin-top: 1rem; }
+@media (min-width: 700px) and (min-height: 500px) { section[id] { scroll-margin-top: 4.5rem; } }   /* room for the pinned bar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Theme toggle ----------
+   The button carries BOTH labels; CSS shows whichever matches the current
+   theme. That way the right words are on screen before any JavaScript runs,
+   so the label can never flash the wrong state. The text names what you will
+   GET if you click, not what you are looking at now. */
+#theme-toggle {
+  flex: none;
+  padding: .45rem .75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+#theme-toggle:hover { color: var(--text); border-color: var(--sep); }
+#theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Default (light) shows the "go dark" label; dark shows the "go light" one. */
+#theme-toggle .when-dark { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-light { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
+
+/* ---------- Generic lists ---------- */
+ul { padding-left: 1.15rem; margin: .5rem 0; }
+li { margin: .3rem 0; }
+
+ul.plain { list-style: none; padding-left: 0; }
+
+/* ---------- Publications ---------- */
+/* Numbered, because the CV numbers them and the two should read the same way.
+   The number also gives a hanging indent, so a wrapped title lines up under
+   itself. The number is in the page's own ink (no gray text). */
+ol.pubs {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: .5rem 0;
+}
+ol.pubs > li { margin: 0 0 1.1rem 0; }
+ol.pubs > li::marker { font-size: .92rem; }
+
+.pub-title { font-weight: 600; }
+.pub-title a { color: var(--text); }
+.pub-title a:hover { color: var(--link); text-decoration: none; }
+
+.pub-authors { font-size: .92rem; margin-top: .1rem; }
+.pub-venue { color: var(--muted); font-size: .92rem; margin-top: .1rem; }
+.pub-links { font-size: .88rem; margin-top: .25rem; }
+
+.badge {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: .05rem .4rem;
+  margin-left: .4rem;
+  vertical-align: 1.5px;
+  border: 1px solid currentColor;
+}
+/* Pastel pills on clean soft white default. Contrast of ink on pill:
+   green 4.6:1, amber 5.0:1, blue 5.1:1, prep 7.7:1. */
+.badge-published {
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+.badge-review,
+.badge-revision {
+  color: #a84c08;
+  background: #fef0c3;
+  border-color: #f59e0b;
+}
+.badge-preprint {
+  color: #0369a1;
+  background: #daf0fe;
+  border-color: #38bdf8;
+}
+.badge-prep {
+  color: var(--muted);
+  background: var(--card);
+  border-color: var(--rule);
+}
+
+/* Bright inks in dark mode. Contrast against #1c1c1d / #242528:
+   green 9.8:1 / 8.8:1, amber 10.2:1 / 9.2:1, cyan 6.2:1 / 5.6:1. */
+:root[data-theme="dark"] .badge-published {
+  color: #4ade80;
+  background: transparent;
+  border-color: currentColor;
+}
+:root[data-theme="dark"] .badge-review,
+:root[data-theme="dark"] .badge-revision {
+  color: #fbbf24;
+  background: transparent;
+  border-color: currentColor;
+}
+:root[data-theme="dark"] .badge-preprint {
+  color: #29a9cf;
+  background: transparent;
+  border-color: currentColor;
+}
+:root[data-theme="dark"] .badge-prep {
+  color: var(--muted);
+  background: transparent;
+  border-color: currentColor;
+}
+
+/* ---------- Selected research ----------
+   The only section with pictures, so it gets the only card-ish treatment on
+   the page: a figure, a paragraph at reading measure, and links. */
+.project { margin: 1.5rem 0 2rem; }
+.project:first-of-type { margin-top: .75rem; }
+
+.project h3,
+.tool h3 {
+  font-size: 1.05rem;
+  margin: 0 0 .6rem;
+  line-height: 1.35;
+}
+
+
+figure.fig { margin: .9rem 0 .7rem; }
+figure.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+}
+figure.fig figcaption {
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.45;
+  margin-top: .4rem;
+}
+
+/* The hook is the one line that has to land; the bullets carry the detail.
+   Both stay at reading width, a bullet that wraps stops being scannable. */
+.project .hook {
+  font-size: 1.02rem;
+  margin: 0 0 .5rem;
+}
+ul.points {
+  margin: .35rem 0 .2rem;
+  padding-left: 1.15rem;
+}
+ul.points li {
+  font-size: .95rem;
+  margin: .25rem 0;
+}
+
+/* Headline numbers for work whose figures are not public yet. Text tokens
+   only, a number is not a data series and gets no colour of its own. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .8rem 0 .2rem;
+}
+.stat {
+  flex: 1 1 9rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  padding: .55rem .75rem;
+}
+.stat-value { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.stat-label { color: var(--muted); font-size: .82rem; margin-top: .15rem; }
+
+/* A hairline between research entries. Sections already announce themselves
+   with a ruled h2, a second rule between them would make the page look like a
+   spreadsheet, but two projects in a row are long blocks with nothing between
+   them but air, and that is where a reader loses the boundary. */
+.project + .project {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.6rem;
+}
+
+/* The featured tool: the video is the argument, the text is the caption. */
+.tool { margin: .75rem 0 1.6rem; }
+.tool-note { font-size: .95rem; margin: .1rem 0 .15rem; }
+/* Same hairline logic as the research entries: two demo blocks in a row need a
+   boundary, the first one does not. */
+.tool + .tool,
+/* and the plain repo list is a peer block, so it gets the same boundary */
+.tool + ul.repos { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+.tool .hook { margin: .2rem 0 .15rem; }
+video.demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+/* ---------- Code ---------- */
+ul.repos { list-style: none; padding-left: 0; }
+ul.repos > li { margin: 0 0 .9rem 0; }
+
+/* ---------- News ---------- */
+ul.news { list-style: none; padding-left: 0; }
+ul.news li {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  margin: .45rem 0;
+}
+ul.news .when { color: var(--muted); flex: 0 0 92px; font-size: .92rem; }
+ul.news .what { flex: 1; }
+
+/* ---------- Experience / Education ---------- */
+.entry { margin: .9rem 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.entry-role { font-weight: 600; }
+.entry-when { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+.entry-org { color: var(--muted); font-size: .95rem; }
+.entry ul { margin-top: .35rem; }
+.entry ul li { font-size: .95rem; }
+
+/* ---------- Skills ---------- */
+.skill-row { margin: .45rem 0; font-size: .95rem; }
+.skill-row .skill-group { font-weight: 600; }
+
+/* ---------- Paper detail page ----------
+   A paper page is one block of prose, so the WHOLE article shares the
+   reading measure, title, authors, venue, links and abstract all end at
+   the same right edge. Capping only the abstract made it look narrower
+   than the heading above it. */
+.paper { max-width: var(--measure); }
+.paper-back { margin-bottom: 1.5rem; }
+.paper h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+.paper .abstract p { margin: .8rem 0; }
+.abstract-source { font-size: .85rem; margin-top: 1.25rem; }
+
+/* ---------- CV page ---------- */
+.cvhead { margin-bottom: 1.25rem; }
+.cvhead h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+.cvhead .muted { font-size: .95rem; }
+
+/* The hand-off at the foot of the homepage. It is the one link on the page
+   that has to be found, so it gets a rule above it and no company. */
+p.cta {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+footer span { display: inline-block; margin-left: 1.1rem; }
+@media (max-width: 420px) { footer span { display: block; margin: .2rem 0 0; } }
+
+/* ---------- Top bar ----------
+   From Mojtaba's site, 2026-12-25. Links to the main sections and the theme
+   button; stays in view on screens tall and wide enough to spare the height. */
+.topbar {
+  z-index: 10;
+  background: var(--bg);   /* older browsers, which do not know color-mix */
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 700px) and (min-height: 500px) { .topbar { position: sticky; top: 0; } }
+.topbar-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem 1.25rem;
+}
+.brand { color: var(--text); font-weight: 700; margin-right: auto; padding: .3rem 0; }
+.brand:hover { color: var(--link); text-decoration: none; }
+.topnav { display: flex; gap: .2rem 1.25rem; font-size: .92rem; }
+.topnav a { color: var(--muted); padding: .35rem 0; }
+.topnav a:hover { color: var(--link); text-decoration: none; }
+/* the name is right below on the home page */
+.home .brand { display: none; }
+.home .topnav { margin-right: auto; }
+
+/* ---------- Current Research ----------
+   One row per topic. The section's own line closes the top. */
+dl.spec { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
+dl.spec dt, dl.spec dd { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+dl.spec dt { font-weight: 600; padding-right: 2rem; }
+dl.spec dd:last-child, dl.spec dt:nth-last-child(2) { border-bottom: 0; }
+
+/* ---------- Wide screens: section titles in a left column ----------
+   The title sits under the photo's column and stays in view while its section
+   scrolls by; a line across the page separates the sections. */
+@media screen and (min-width: 900px) {
+  .home main > section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 1.3rem; }
+  .home main > section > * { grid-column: 2; }
+  .home main > section > h2 { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 4.8rem; margin: 0; padding: 0; border: 0; font-size: 1.15rem; line-height: 1.4; }
+  .home main > section > :nth-child(2) { margin-top: 0; }
+  .home main > section > :nth-child(2) > :first-child { margin-top: 0; }
+  .home main > section > .entry { margin: 0 0 1.15rem; }
+  .home main > section > .entry:last-child { margin-bottom: 0; }
+  .home main dl.spec dt:first-child, .home main dl.spec dt:first-child + dd { padding-top: 0; }
+
+  /* the boxes end level with the bottom of the photo */
+  header.masthead .identity { align-self: stretch; display: flex; flex-direction: column; }
+  header.masthead .subtitle { margin-bottom: 0; }
+  header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: 1.6rem 0 0; }
+  header.masthead .linkrow { margin-top: auto; padding-top: 1.6rem; }
+}
+
+/* a long title wraps beside its date, so every date stays at the right edge */
+@media (min-width: 561px) { .entry-head { flex-wrap: nowrap; } }
+
+/* ---------- Text held on one line ----------
+   No text-wrap: balance or pretty anywhere: both end lines early and leave a hole
+   at the right on a phone. keepTogether() in build.js holds short last words. */
+.nb { white-space: nowrap; }
+@media (min-width: 700px) { main > section .nb-wide { white-space: nowrap; } }
+
+/* ---------- Small screens ---------- */
+@media screen and (max-width: 760px) {
+  .topbar-in { padding: .5rem 1.15rem .35rem; }
+  .topnav { order: 3; flex: 1 0 100%; justify-content: space-between; }
+  .topnav .wide { display: none; }
+  #theme-toggle .tw { display: none; }
+  #theme-toggle { min-width: 2.75rem; min-height: 2.25rem; font-size: 1rem; }
+}
+/* menu and theme button share one row; on the narrowest, the name takes the first row */
+@media screen and (min-width: 371px) and (max-width: 760px) {
+  .home .topbar-in { flex-wrap: nowrap; padding-bottom: .5rem; gap: .9rem; }
+  .home .topnav { order: 0; flex: 1 1 auto; max-width: 26rem; }
+  .home #theme-toggle { margin-left: auto; }
+}
+@media screen and (max-width: 370px) { .home .brand { display: block; } }
+@media screen and (max-width: 420px) { .topnav { gap: .2rem .6rem; font-size: .85rem; } }
+
+/* beside the photo four boxes do not fit in one row here: two and two, never one
+   left alone */
+@media (min-width: 561px) and (max-width: 790px) {
+  header.masthead .linkrow a { flex: 1 1 40%; }
+  header.masthead h1 { font-size: 1.85rem; }   /* the name on one line on a tablet held upright */
+}
+
+@media (max-width: 560px) {
+  :root { font-size: 16px; }
+  .container { padding: 1.5rem 1.15rem 3rem; }
+  header.masthead { gap: 1.25rem; }
+  header.masthead h1 { font-size: 1.75rem; }
+  header.masthead img.avatar { width: 130px; height: 195px; }
+  ul.news li { flex-direction: column; gap: .1rem; }
+  ul.news .when { flex: none; }
+  .entry-head { gap: .2rem; }
+  dl.spec { grid-template-columns: 1fr; }
+  dl.spec dt { border: 0; padding: .55rem 0 0; }
+  dl.spec dd { padding-top: .1rem; }
+  /* four boxes as two and two; in Contact the address takes its own row */
+  .linkrow a { flex: 1 1 40%; padding: .65rem .7rem; }
+  #contact .linkrow a:first-child { flex-basis: 100%; }
+}
+
+/* Fingers need a taller target than the text of a link. */
+@media (pointer: coarse) { .pub-links a { display: inline-block; min-width: 1.75rem; padding: .3rem 0; text-align: center; } }
+
+/* ---------- Print: give them a clean paper version ---------- */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg:    #fff;
+    --text:  #000;
+    --muted: #444;
+    --rule:  #ccc;
+    --line:  #ccc;
+    --sep:   #666;
+    --link:  #000;
+    --card:  #fff;
+    color-scheme: light;
+  }
+  .topbar { display: none; }
+  header.masthead h1 { font-size: 1.75rem; }
+  body { background: #fff; color: #000; }
+  a, .pub-title a { color: #000; }
+  .badge-published,
+  :root[data-theme="dark"] .badge-published { color: #15803d; background: transparent; border-color: currentColor; }
+  .badge-review,
+  .badge-revision,
+  :root[data-theme="dark"] .badge-review,
+  :root[data-theme="dark"] .badge-revision  { color: #a84c08; background: transparent; border-color: currentColor; }
+  .badge-preprint,
+  :root[data-theme="dark"] .badge-preprint  { color: #0369a1; background: transparent; border-color: currentColor; }
+  .badge-prep,
+  :root[data-theme="dark"] .badge-prep      { color: #444; background: transparent; border-color: currentColor; }
+}

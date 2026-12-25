@@ -180,8 +180,9 @@ const ARROW = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="curren
 const urlOf = (name) => D.links.find((l) => l.name === name).url;
 const outLink = (url, label, cls) =>
   `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
+/* Opens the PDF in a new tab instead of downloading it; the viewer has its own save button. */
 function cvLink(base, cls) {
-  return `<a class="${cls}" href="${base}${urlOf("CV")}" download="${D.profile.name.replace(/ /g, "_")}_CV.pdf">Download CV</a>`;
+  return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">View CV</a>`;
 }
 
 /* The last section: four ways to reach him. Buttons are no use on paper, so the

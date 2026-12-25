@@ -527,10 +527,18 @@ const homeSections = (base) =>
   });
 
 
-/* Every section reads the same way: title on top, rows under it across the page.
-   Contact is a navy panel. */
+/* Every section reads the same way: title on top, rows under it across the page. */
 const sectionHtml = (x) =>
-  `<section id="${x.id}" class="${x.id === "contact" ? "panel" : "full"}"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
+  `<section id="${x.id}" class="full"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
+
+/* Contact is the exception: a navy band from edge to edge of the window, like the
+   top bar, with the text column inside it. */
+const isBand = (x) => x.id === "contact";
+const bandHtml = (x) =>
+  `<section id="${x.id}" class="panel"><div class="container band"><h2>${x.title}</h2>${x.inner}</div></section>`;
+
+/* The text column in the middle of the window. */
+const column = (html) => `<div class="container">\n${html}\n</div>`;
 
 const footer = () =>
   `<footer>&copy; ${new Date().getFullYear()} ${D.profile.name}<span>Updated ${new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span></footer>`;
@@ -697,7 +705,7 @@ ${jsonLd}
 
   <body id="top"${home ? ` class="home"` : ""}>
     ${bar}
-    <main class="container">
+    <main>
 ${keepTogether(body)}
     </main>
     <script src="${base}assets/site.js?v=${JS_V}"></script>
@@ -722,9 +730,9 @@ fs.writeFileSync(
     body: (() => {
       const sections = homeSections("");
       return [
-        masthead(""),
-        ...sections.map(sectionHtml),
-        footer(),
+        column([masthead(""), ...sections.filter((x) => !isBand(x)).map(sectionHtml)].join("\n")),
+        ...sections.filter(isBand).map(bandHtml),
+        column(footer()),
       ].join("\n");
     })(),
   })
@@ -811,7 +819,7 @@ paged.forEach((p) => {
       bar: topbar(base),
       jsonLd: articleJsonLd(p),
       ogType: "article",
-      body,
+      body: column(body),
     })
   );
 });

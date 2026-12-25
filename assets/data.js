@@ -17,11 +17,11 @@ const profile = {
   // word that tells a search engine (and a human) which one you are.
   affiliation: "University of Maryland",
   image: "assets/profile.jpg",
-  // The picture apps show when someone shares the site link (og:image). Apps
-  // crop the middle of it, wide on LinkedIn and Facebook, square on X and chat
-  // apps, so the tall photo lost the forehead. A square headshot keeps the whole
-  // face in both shapes (2026-12-11). Remake it with photo-sizes.py.
-  shareImage: "assets/profile-share.jpg",
+  // The picture apps show when someone shares the site link (og:image).
+  // 1200 x 630, with the photo and the name inside the middle 630 x 630, so
+  // both the wide and the small square previews show them whole. Remake it with
+  // share-card.js after the name, the title or the photo changes.
+  shareImage: "assets/share-card.jpg",
   // The first sentence under the name: what the research is for, in one line on a
   // desktop screen. Layout from Mojtaba's site, 2026-12-25.
   statement: `My research predicts how materials and structures deform and fail under load.`,

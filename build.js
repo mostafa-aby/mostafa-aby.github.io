@@ -197,7 +197,7 @@ function masthead(base) {
       <div class="identity">
         <p class="eyebrow">${D.profile.affiliation}</p>
         <h1>${D.profile.name}</h1>
-        <p class="role">${D.profile.title}</p>
+        <p class="role">${D.profile.title.replace(/, (.+)$/, (all, field) => ", " + field.replace(/ /g, "&nbsp;"))}</p>
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${D.profile.bio}</p>
@@ -660,11 +660,11 @@ ${
       D.profile.shareImage
         ? `
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${attr(D.profile.name)}" />`
         : ""
     }
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="${D.profile.shareImage ? "summary_large_image" : "summary"}" />
     <meta name="twitter:title" content="${attr(title)}" />
     <meta name="twitter:description" content="${attr(description)}" />
     <meta name="twitter:image" content="${SITE_URL}/${D.profile.shareImage || D.profile.image}" />
@@ -748,6 +748,12 @@ fs.writeFileSync(
     <title>CV - ${attr(D.profile.name)}</title>
     <link rel="canonical" href="${SITE_URL}/" />
     <meta name="robots" content="noindex, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="${attr(D.profile.name)} | ${attr(D.profile.title)}, ${attr(D.profile.affiliation)}" />
+    <meta property="og:description" content="${attr(collapse(D.profile.description))}" />
+    <meta property="og:url" content="${SITE_URL}/" />
+    <meta property="og:image" content="${SITE_URL}/${D.profile.shareImage || D.profile.image}" />
+    <meta name="twitter:card" content="${D.profile.shareImage ? "summary_large_image" : "summary"}" />
     <meta http-equiv="refresh" content="0; url=${SITE_URL}/" />
   </head>
   <body>

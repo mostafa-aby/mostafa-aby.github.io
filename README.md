@@ -196,6 +196,9 @@ line between sections are set at the top of `assets/style.css`.
 - `homeSections()` in `build.js` is the page: one line per section, in the order
   they appear. An empty section (no data) prints no heading. To move a section,
   move its line; to rename it, change the title there.
+- On phones the photo sits beside the title, so it shows before any scrolling, and
+  the name stays on one line on every screen (`h1` in `assets/style.css`).
+- `shareImage` in `data.js` is the picture apps show when the site link is shared.
 - `MENU` in `build.js` is the top bar. Items marked `wide` are left out on phones.
   If you rename or remove a section, change its line in `MENU` too.
 - `statement`, `bio`, `researchPoints` and `contact` in `data.js` are the texts at

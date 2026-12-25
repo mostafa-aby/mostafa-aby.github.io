@@ -201,8 +201,9 @@ line between sections are set at the top of `assets/style.css`.
 - `shareImage` in `data.js` is the picture apps show when the site link is shared.
 - `MENU` in `build.js` is the top bar. Items marked `wide` are left out on phones.
   If you rename or remove a section, change its line in `MENU` too.
-- `statement`, `bio`, `researchPoints` and `contact` in `data.js` are the texts at
-  the top and in Contact. `description` is what search results show.
+- `statement`, `bio` and `researchPoints` in `data.js` are the texts at the top.
+  `description` is what search results show.
+- Contact has only the four buttons. The printed page shows the address there.
 - `interests` is not shown any more; search engines still read it.
 
 ## Add a news item

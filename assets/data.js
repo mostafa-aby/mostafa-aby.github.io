@@ -35,9 +35,6 @@ const profile = {
         University of Maryland, College Park, working with
         Prof. Yunfeng Zhang
         in the Structural Engineering Laboratory.`,
-  // The sentence in the Contact section, above the link boxes. Say here what you
-  // are looking for when that is settled (an internship, a position).
-  contact: `The best way to reach me is by email.`,
   // Research Interests, the first section under the photo: three topics with three
   // short points each. Two or three words per point, so each one stays on ONE line
   // on every screen. Fields and problems only; the software is under skills.

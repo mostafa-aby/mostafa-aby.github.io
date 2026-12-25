@@ -56,6 +56,7 @@ const assetHash = (rel) => {
 };
 const CSS_V = assetHash("assets/style.css");
 const JS_V = assetHash("assets/site.js");
+const ICON_V = assetHash("favicon.svg");
 
 /* ---- Load data.js as the single source of truth ----------- */
 const src = fs.readFileSync(path.join(__dirname, "assets", "data.js"), "utf8");
@@ -183,11 +184,11 @@ function cvLink(base, cls) {
   return `<a class="${cls}" href="${base}${urlOf("CV")}" download="${D.profile.name.replace(/ /g, "_")}_CV.pdf">Download CV</a>`;
 }
 
-/* The last section: how to reach him. */
+/* The last section: four ways to reach him. Buttons are no use on paper, so the
+   printed page has the address instead. */
 const contact = (base) => {
   const mail = urlOf("Email");
-  return `<p class="lead">${D.profile.contact}</p>
-    <p class="mail"><a href="${mail}">${mail.replace("mailto:", "")}</a></p>
+  return `<p class="on-paper">${mail.replace("mailto:", "")}</p>
     <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${cvLink(base, "btn btn-line")}${outLink(urlOf("Scholar"), "Google Scholar", "btn btn-line")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
 };
 
@@ -678,15 +679,13 @@ ${
     <meta name="twitter:description" content="${attr(description)}" />
     <meta name="twitter:image" content="${SITE_URL}/${D.profile.shareImage || D.profile.image}" />
 
-    <!-- Favicon. Was an emoji data-URI (🏗️), which drew differently on every
-         operating system, said "construction site" rather than computational
-         mechanics, and left /favicon.ico returning 404. Now a real icon set:
-         an M in the site's accent blue, as a PATH so no font is needed, plus
-         .ico for browsers and crawlers that still ask for it by that name.
-         Root-absolute paths: this is a user site served at the domain root. -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The icon: a cube whose edges draw an M, on the navy of the top bar. The SVG
+         has a lighter tile for dark browser tabs, the .ico (16, 32, 48 px) is for
+         browsers and crawlers that ask for it by name, the PNG is for phone home
+         screens. Root-absolute paths: this site is served at the domain root. -->
+    <link rel="icon" href="/favicon.svg?v=${ICON_V}" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=${ICON_V}" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${ICON_V}" />
     <script>
       // Apply the saved theme before stylesheets/paint, so navigating pages never flashes.
       (function () {

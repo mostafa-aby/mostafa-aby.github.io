@@ -130,7 +130,7 @@ const ICONS = {
 };
 
 /* ---- Section renderers ------------------------------------ */
-/* The photo shows at 220 x 330 (130 x 195 on phones), but the master is
+/* The photo shows at 320 x 427 at most, but the master is
    2331 x 3496 and 1.46 MB. srcset lets each screen fetch the smallest copy that
    is still sharp for it (1125 px covers a 4x screen); the full file stays as the
    fallback. Copies are made by photo-sizes.py next to profile.jpg:
@@ -144,7 +144,7 @@ function avatarSrcset(base) {
   );
   if (!copies.length) return "";
   const list = copies.map(([f, w]) => `${base}${f} ${w}w`).join(", ");
-  return ` srcset="${list}" sizes="(max-width: 560px) 130px, 220px"`;
+  return ` srcset="${list}" sizes="(max-width: 639px) min(320px, 70vw), (max-width: 1150px) 28vw, 320px"`;
 }
 
 /* The bar at the top of every page: the sections a visitor looks for, in the order
@@ -162,48 +162,49 @@ const MENU = [
 ];
 const topbar = (home) =>
   `<div class="topbar"><div class="topbar-in">
-      <a class="brand" href="${home || "#top"}">${D.profile.name}</a>
+      <a class="brand" href="${home || "#top"}"><span class="brand-name">${D.profile.name}</span><span class="brand-role">${D.profile.title.split(",")[0]}</span></a>
       <nav class="topnav" aria-label="Main">
         ${MENU.map(([id, label, cls]) => `<a${cls ? ` class="${cls}"` : ""} href="${home}#${id}">${label}</a>`).join("\n        ")}
       </nav>
       <button id="theme-toggle" type="button">
-        <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
-        <span class="when-light">&#9789;<span class="tw"> Dark Mode</span></span>
+        <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
       </button>
+      ${cvLink(home, "btn btn-main btn-small")}
     </div></div>`;
 
-/* One outlined box per link, icon beside the word. Links that leave the site and
-   PDFs open in their own tab, so nobody loses the page they were reading. */
-const linkBox = (l, base, label) => {
-  const absolute = /^https?:/.test(l.url);
-  const mail = l.url.startsWith("mailto:");
-  // Anything else (assets/cv.pdf) is ours, so it takes the page's base.
-  const url = absolute || mail ? l.url : base + l.url;
-  const attrs = absolute || /\.pdf$/i.test(l.url) ? ` target="_blank" rel="noopener noreferrer"` : "";
-  return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${label || l.name}</a>`;
-};
+/* The buttons and text links (2026-12-25). A link that leaves the site
+   opens in its own tab and carries a small arrow. The CV button saves the file
+   under a name a recruiter can find again. */
+const ARROW = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg>`;
+const urlOf = (name) => D.links.find((l) => l.name === name).url;
+const outLink = (url, label, cls) =>
+  `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
+function cvLink(base, cls) {
+  return `<a class="${cls}" href="${base}${urlOf("CV")}" download="${D.profile.name.replace(/ /g, "_")}_CV.pdf">Download CV</a>`;
+}
 
 /* The last section: how to reach him. */
 const contact = (base) => {
-  const link = (name) => D.links.find((l) => l.name === name);
-  const mail = link("Email");
-  return `<p>${D.profile.contact}</p>
-    <div class="linkrow">${linkBox(mail, base, mail.url.replace("mailto:", ""))}${linkBox(link("LinkedIn"), base)}${linkBox(link("CV"), base)}</div>`;
+  const mail = urlOf("Email");
+  return `<p class="lead">${D.profile.contact}</p>
+    <p class="mail"><a href="${mail}">${mail.replace("mailto:", "")}</a></p>
+    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${cvLink(base, "btn btn-line")}${outLink(urlOf("Scholar"), "Google Scholar", "btn btn-line")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
 };
 
 function masthead(base) {
   return `
     <header class="masthead">
-      <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="220" height="330">
       <div class="identity">
+        <p class="eyebrow">${D.profile.affiliation}</p>
         <h1>${D.profile.name}</h1>
-        <div class="subtitle"><div class="parts"><span>${D.profile.title}</span>${
-          D.profile.location ? ` <span>${D.profile.location}</span>` : ""
-        }</div></div>
+        <p class="role">${D.profile.title}</p>
+        <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
-        <p>${D.profile.bio}</p>
-        <div class="linkrow">${D.links.map((l) => linkBox(l, base)).join("")}</div>
+        <p class="statement">${D.profile.bio}</p>
+        <div class="actions"><a class="btn btn-main" href="#publications">View Publications</a>${cvLink(base, "btn")}</div>
+        <div class="textlinks">${outLink(urlOf("Scholar"), "Google Scholar")}${outLink(urlOf("LinkedIn"), "LinkedIn")}<a href="${urlOf("Email")}">Email</a></div>
       </div>
+      <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;
 }
 
@@ -214,18 +215,29 @@ function masthead(base) {
    that an empty section prints no heading. */
 /* What he works on, one row per topic: the label, then what it is. */
 const researchTable = () =>
-  `<dl class="spec">${D.profile.researchPoints
-    .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, "<dt>$1</dt><dd>") + "</dd>")
-    .join("")}</dl>`;
+  `<div class="panel topics">${D.profile.researchPoints
+    .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, `<div class="topic"><h3>$1</h3><p>`) + "</p></div>")
+    .join("")}</div>`;
 
 /* A paper gets its own page only when it has a real abstract to show. */
 const hasPage = (p) => Boolean(p.abstract && String(p.abstract).trim());
 
+/* One row: the year, the paper, its links. The year has its own column, so it is
+   taken off the end of the venue line. */
+const lastYear = (s) => (String(s).match(/(?:19|20)\d\d(?!.*(?:19|20)\d\d)/) || [""])[0];
+const row = (when, title, lines, links) => `
+        <li class="row">
+          <div class="when">${when}</div>
+          <div class="body">
+            <h3 class="pub-title">${title}</h3>
+            ${lines.filter(Boolean).join("\n            ")}
+          </div>
+          ${links ? `<div class="pub-links">${links}</div>` : ""}
+        </li>`;
+
 function pubItem(p, base) {
   const href = `${base}pub/${p.slug}/`;
-  const parts = (p.links || []).map(
-    (l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
-  );
+  const parts = (p.links || []).map((l) => outLink(l.url, l.label));
   if (hasPage(p)) parts.push(`<a href="${href}">Abstract</a>`);
 
   // Only link the title somewhere real: our page, else the first external link.
@@ -236,27 +248,25 @@ function pubItem(p, base) {
     : p.title;
 
   const note = p.note ? ` <span class="muted">(${p.note})</span>` : "";
-  const linkLine = parts.length
-    ? `<div class="pub-links">${parts.join(`<span class="sep"> &middot; </span>`)}</div>`
-    : "";
   // Already-published items under Publications / Conference Proceedings do not need a
   // redundant PUBLISHED pill; keep badges on Working Papers & Under Review.
   const statusBadge = p.status === "published" && p.group !== "working" ? "" : badge(p.status);
+  const year = lastYear(p.venues[0]);
+  const venues = p.venues.map((v) => v.replace(new RegExp(`, ${year}$`), ""));
 
-  return `
-        <li>
-          <div class="pub-title">${titleHtml}${statusBadge}</div>
-          <div class="pub-authors">${p.authors}</div>
-          <div class="pub-venue">${p.venues.join(" &middot; ")}${note}</div>
-          ${linkLine}
-        </li>`;
+  return row(
+    year,
+    titleHtml + statusBadge,
+    [`<div class="pub-authors">${p.authors}</div>`, `<div class="pub-venue">${venues.join(" &middot; ")}${note}</div>`],
+    parts.join("")
+  );
 }
 
 /* One list per group, in the order pubSections gives them, so the page reads
    the way the CV does instead of as one undifferentiated pile. */
 const pubList = (key, base) => {
   const items = D.publications.filter((p) => p.group === key);
-  return items.length ? `<ol class="pubs">${items.map((p) => pubItem(p, base)).join("")}</ol>` : "";
+  return items.length ? `<ul class="rows">${items.map((p) => pubItem(p, base)).join("")}</ul>` : "";
 };
 
 /* Talks and posters, merged into one Presentations section with <h3>
@@ -265,18 +275,14 @@ const pubList = (key, base) => {
    renders under Presentations so nothing is hidden. */
 const talkItems = (items) =>
   items.length
-    ? `<ol class="pubs">${items
-        .map(
-          (t) => `
-        <li>
-          <div class="pub-title">${t.title}</div>
-          <div class="pub-authors">${t.authors}</div>
-          <div class="pub-venue">${t.venue} &middot; ${t.date}${
-            t.note ? ` <span class="muted">(${t.note})</span>` : ""
-          }</div>
-        </li>`
+    ? `<ul class="rows">${items
+        .map((t) =>
+          row(t.date, t.title, [
+            `<div class="pub-authors">${t.authors}</div>`,
+            `<div class="pub-venue">${t.venue}${t.note ? ` <span class="muted">(${t.note})</span>` : ""}</div>`,
+          ])
         )
-        .join("")}</ol>`
+        .join("")}</ul>`
     : "";
 
 const presentationsList = () => {
@@ -318,18 +324,21 @@ const orgPlace = (e) => {
   return city && e.org.includes(city) ? "" : ` &middot; ${e.location}`;
 };
 
+/* The date on the left, everything else on the right. */
+const entry = (when, title, sub, rest) => `
+      <div class="entry">
+        <div class="when">${when}</div>
+        <div class="body">
+          <h3 class="entry-role">${title}</h3>
+          ${sub ? `<div class="entry-org">${sub}</div>` : ""}
+          ${rest || ""}
+        </div>
+      </div>`;
+
 const roles = (items, compact) =>
   items
-    .map(
-      (e) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${e.role}</span>
-          <span class="entry-when">${e.dates}</span>
-        </div>
-        <div class="entry-org">${e.org}${orgPlace(e)}</div>
-        ${compact ? "" : `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`}
-      </div>`
+    .map((e) =>
+      entry(e.dates, e.role, `${e.org}${orgPlace(e)}`, compact ? "" : `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`)
     )
     .join("");
 
@@ -338,16 +347,7 @@ const teaching = () => roles(D.teaching);
 
 const education = () =>
   D.education
-    .map(
-      (e) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${e.degree}</span>
-          <span class="entry-when">${e.dates}</span>
-        </div>
-        <div class="entry-org">${e.school}${e.note ? " &middot; " + e.note : ""}</div>
-      </div>`
-    )
+    .map((e) => entry(e.dates, e.degree, e.school, e.note ? `<div class="entry-note">${e.note}</div>` : ""))
     .join("");
 
 /* Mentees grouped under the program that funds them, so a reader can tell the
@@ -370,19 +370,7 @@ const mentoring = () =>
 
 /* Certifications read as name / issuer / date, the same three-part shape as a
    degree, so they get the same entry treatment rather than a flat bullet list. */
-const certifications = () =>
-  D.certifications
-    .map(
-      (c) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${c.name}</span>
-          <span class="entry-when">${c.date}</span>
-        </div>
-        <div class="entry-org">${c.issuer}</div>
-      </div>`
-    )
-    .join("");
+const certifications = () => D.certifications.map((c) => entry(c.date, c.name, c.issuer)).join("");
 
 // Returns "" for an empty array, so the section disappears entirely.
 const list = (arr) => (arr.length ? `<ul>${arr.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
@@ -391,7 +379,7 @@ const skills = () =>
   D.skills
     .map(
       (s) =>
-        `<div class="skill-row"><span class="skill-group">${s.group}:</span> ${s.items}</div>`
+        `<div class="skill-row"><span class="skill-group">${s.group}</span> <span class="skill-items">${s.items}</span></div>`
     )
     .join("");
 
@@ -539,8 +527,10 @@ const homeSections = (base) =>
   });
 
 
+/* Every section reads the same way: title on top, rows under it across the page.
+   Contact is a navy panel. */
 const sectionHtml = (x) =>
-  `<section id="${x.id}"><h2>${x.title}</h2>${x.inner}</section>`;
+  `<section id="${x.id}" class="${x.id === "contact" ? "panel" : "full"}"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
 
 const footer = () =>
   `<footer>&copy; ${new Date().getFullYear()} ${D.profile.name}<span>Updated ${new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span></footer>`;

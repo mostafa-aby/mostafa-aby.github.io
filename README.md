@@ -188,9 +188,10 @@ section back.
 
 ## Page order and the top bar
 
-Layout from Mojtaba's site since 2026-12-25: a bar on top with links to the main
-sections and the theme button, link boxes under the name, and on screens 900 px
-and wider the section titles in a left column under the photo.
+Design since 2026-12-25: a bar on top with links to the main sections, the theme
+button and the CV; the name and summary beside the photo; then one section after
+another, title on top, with the date on the left of every entry. Colors and the
+line between sections are set at the top of `assets/style.css`.
 
 - `homeSections()` in `build.js` is the page: one line per section, in the order
   they appear. An empty section (no data) prints no heading. To move a section,

@@ -103,7 +103,7 @@ strong { font-weight: 600; }
 .topbar {
   z-index: 10;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--section);   /* the same line as between the sections */
 }
 .topbar-in {
   max-width: 1200px;
@@ -116,7 +116,7 @@ strong { font-weight: 600; }
 .brand { margin-right: auto; color: var(--text); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
-.brand-role { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; font-weight: 500; letter-spacing: .09em; line-height: 1.25; text-transform: uppercase; }
+.brand-role { display: block; margin-top: 2px; color: var(--muted); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* no capitals: they would turn Ph.D. into PH.D. */
 .topnav { display: flex; gap: 1.5rem; font-size: .92rem; font-weight: 500; }
 .topnav a { color: var(--text); padding: .4rem 0; white-space: nowrap; }
 .topnav a:hover { color: var(--link); }

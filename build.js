@@ -213,10 +213,10 @@ function masthead(base) {
 
    Every renderer must return "", not an empty <ul>, when it has no data, so
    that an empty section prints no heading. */
-/* What he works on, one row per topic: the label, then what it is. */
+/* Research Interests: the topics side by side, each with a few short points. */
 const researchTable = () =>
   `<div class="panel topics">${D.profile.researchPoints
-    .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, `<div class="topic"><h3>$1</h3><p>`) + "</p></div>")
+    .map((t) => `<div class="topic"><h3>${t.topic}</h3><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul></div>`)
     .join("")}</div>`;
 
 /* A paper gets its own page only when it has a real abstract to show. */
@@ -532,10 +532,11 @@ const sectionHtml = (x) =>
   `<section id="${x.id}" class="full"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
 
 /* Contact is the exception: a navy band from edge to edge of the window, like the
-   top bar, with the text column inside it. */
+   top bar, with the text column inside it. It ends the page, so the last line
+   (name and date) sits at its bottom. */
 const isBand = (x) => x.id === "contact";
 const bandHtml = (x) =>
-  `<section id="${x.id}" class="panel"><div class="container band"><h2>${x.title}</h2>${x.inner}</div></section>`;
+  `<section id="${x.id}" class="panel"><div class="container band"><h2>${x.title}</h2>${x.inner}</div><div class="container">${footer()}</div></section>`;
 
 /* The text column in the middle of the window. */
 const column = (html) => `<div class="container">\n${html}\n</div>`;
@@ -732,7 +733,6 @@ fs.writeFileSync(
       return [
         column([masthead(""), ...sections.filter((x) => !isBand(x)).map(sectionHtml)].join("\n")),
         ...sections.filter(isBand).map(bandHtml),
-        column(footer()),
       ].join("\n");
     })(),
   })

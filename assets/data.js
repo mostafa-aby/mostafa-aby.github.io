@@ -38,14 +38,14 @@ const profile = {
   // The sentence in the Contact section, above the link boxes. Say here what you
   // are looking for when that is settled (an internship, a position).
   contact: `The best way to reach me is by email.`,
-  // Current Research, the first section under the photo: one row per topic, the
-  // label on the left and what it covers on the right. The label carries the
-  // activity, so the text after the colon never repeats it. Keep each to ONE line.
-  researchTitle: `Current Research`,
+  // Research Interests, the first section under the photo: three topics with three
+  // short points each. Two or three words per point, so each one stays on ONE line
+  // on every screen. Fields and problems only; the software is under skills.
+  researchTitle: `Research Interests`,
   researchPoints: [
-    `<strong>Constitutive modeling:</strong> Metals, composites and granular materials`,
-    `<strong>Nonlinear finite element analysis:</strong> Abaqus and Ansys, geometry in SolidWorks`,
-    `<strong>Deep learning:</strong> Material behavior predicted from simulation and test data`,
+    { topic: `Constitutive modeling`, points: [`Metals`, `Composites`, `Geomaterials`] },
+    { topic: `Computational mechanics`, points: [`Nonlinear finite elements`, `Damage and failure`, `Experimental validation`] },
+    { topic: `Machine learning`, points: [`Data-driven modeling`, `Deep learning`, `Surrogate models`] },
   ],
 };
 
@@ -64,7 +64,7 @@ const links = [
   { name: "Scholar",  url: "https://scholar.google.com/citations?user=bxRWCD4AAAAJ&hl=en" },
 ];
 
-/* Not shown on the page since 2026-12-25: Current Research says it in plainer
+/* Not shown on the page since 2026-12-25: researchPoints above says it in shorter
    words. Search engines still read this list as his fields (knowsAbout in
    build.js), and check-consistency.py compares it with the CV. */
 const interests = [

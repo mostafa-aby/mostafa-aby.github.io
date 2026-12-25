@@ -18,6 +18,7 @@
   --on-navy:       #ffffff;
   --on-navy-body:  #d7e0e6;
   --on-navy-line:  #4a6076;
+  --on-navy-muted: #a9bac7;
 
   --serif: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -171,10 +172,12 @@ h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
 .panel { background: var(--navy); color: var(--on-navy-body); }
 .panel h2, .panel h3 { color: var(--on-navy); }
 .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 8px; padding: 2.6rem 0; }
-.topic { padding: 0 2.4rem; }
+.topic { padding: 0 2rem; }
 .topic + .topic { border-left: 1px solid var(--on-navy-line); }
-.topic h3 { font-size: 1.6rem; line-height: 1.25; }
-.topic p { margin-top: .7rem; font-size: 1.05rem; line-height: 1.55; }
+.topic h3 { font-size: 1.5rem; line-height: 1.25; }
+.topic ul { margin: .8rem 0 0; padding-left: 1.1rem; }
+.topic li { margin: .4rem 0; font-size: 1.05rem; line-height: 1.5; }
+.topic li:last-child { margin-bottom: 0; }
 
 /* ---------- Rows: papers, talks, jobs, degrees, news, skills ---------- */
 .rows, ul.news { list-style: none; margin: 0; padding: 0; }
@@ -217,18 +220,20 @@ ul.news .when, .skill-group { line-height: 1.68; }
 /* ---------- Contact and footer ---------- */
 /* Contact is a band from edge to edge of the window, like the top bar:
    the text on the left, the buttons on the right */
-section.panel { border-top: 0; padding: 2.6rem 0; }
+section.panel { border-top: 0; padding: 2.6rem 0 1.3rem; }
 @media screen {
   .band { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; }
   .band > * { grid-column: 1; }
   .band .actions { display: grid; grid-column: 2; grid-row: 1 / span 3; grid-template-columns: 1fr 1fr; align-self: center; }
 }
 .panel .lead { font-size: 1.125rem; }
-.mail { margin-top: 1.4rem; font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; }
-.mail a { color: #fff; }
+.mail { margin-top: 1.4rem; font-size: 1.6rem; line-height: 1.3; }
+.mail a { padding: .3rem 0; color: #fff; }
 .panel a:focus-visible { outline-color: #fff; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; padding: 1.8rem 0 2.2rem; color: var(--muted); font-size: .9rem; }
+/* on the home page it closes the Contact band, under a thin faded line */
+.panel footer { margin-top: 2.4rem; padding: 1.1rem 0 0; border-top: 1px solid var(--on-navy-line); color: var(--on-navy-muted); }
 
 /* ---------- Badges (papers under review) ---------- */
 .badge { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border: 1px solid currentColor; border-radius: 999px; font: 600 .75rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; vertical-align: 3px; }
@@ -271,8 +276,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topnav { gap: 1.1rem; }
   .topnav .wide { display: none; }
   h2 { font-size: 2.3rem; }
-  .topic { padding: 0 1.7rem; }
-  .topic h3 { font-size: 1.4rem; }
+  .topic { padding: 0 1.4rem; }
+  .topic h3 { font-size: min(1.4rem, calc(((100vw - 48px) / 3 - 45px) / 13)); }   /* one line in three columns */
 }
 /* narrower than a laptop: the links go under the paper, so the text keeps its width */
 @media screen and (max-width: 1000px) {
@@ -285,10 +290,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topbar-in { flex-wrap: wrap; padding: .75rem 1.25rem .45rem; gap: .35rem .7rem; }
   .topnav { order: 5; flex: 1 0 100%; justify-content: space-between; max-width: 26rem; gap: .5rem; }
   .topnav a { padding: .55rem 0; }
-  section.panel { padding: 1.8rem 0; }
+  section.panel { padding: 1.8rem 0 1.1rem; }
+  .panel footer { margin-top: 1.8rem; }
   .full > .content, .panel .lead { margin-top: 2.25rem; }
   .topics { grid-template-columns: 1fr; padding: .4rem 0; }
   .topic { padding: 1.4rem 1.5rem; }
+  .topic h3 { font-size: 1.4rem; }
   .topic + .topic { border-left: 0; border-top: 1px solid var(--on-navy-line); }
   section { padding: 3rem 0; }
 }
@@ -314,7 +321,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topnav a { padding: .4rem 0; }
   .masthead { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 1.25rem 0 2.25rem; }
   section { padding: 2rem 0; }
-  section.panel { padding: 1.6rem 0; }
+  section.panel { padding: 1.1rem 0 .6rem; }
+  .panel footer { margin-top: .9rem; padding-top: .5rem; }
+  .mail { margin-top: .8rem; }
   .full > .content, .panel .lead { margin-top: 1.5rem; }
   .avatar { width: auto; height: calc(100vh - 120px); height: calc(100svh - 120px); min-height: 150px; max-height: 320px; }
 }
@@ -325,6 +334,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .band .actions { display: flex; margin-top: 1.7rem; }
   .band .btn { padding-left: 1.1rem; padding-right: 1.1rem; }
 }
+@media screen and (min-width: 640px) and (max-width: 759px) and (max-height: 480px) { .band .actions { margin-top: 1rem; } }
 /* phones */
 @media screen and (max-width: 639px) {
   /* the name runs across, then the photo beside the title and the links, so the
@@ -343,7 +353,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .masthead .actions .btn { flex: 1 1 auto; padding-left: .75rem; padding-right: .75rem; }
   .textlinks a { padding: .35rem 0; }
   h2 { font-size: min(2.3rem, calc((100vw - 40px) / 13.6)); }   /* never larger than the name */
-  .topic h3 { font-size: 1.25rem; }
+  .topic h3 { font-size: min(1.25rem, calc((100vw - 88px) / 13)); }
   .row, .entry, ul.news li, .skill-row { display: block; padding: 1.2rem 0; }
   .when, .skill-group, .skill-items { display: block; }
   .when, .skill-group { margin-bottom: .25rem; }   /* a date or label stands a little apart from its text */
@@ -354,6 +364,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .band .btn { flex: 1 1 35%; padding-left: .8rem; padding-right: .8rem; }
   .panel .lead { font-size: min(1.125rem, calc((100vw - 40px) / 17.95)); }   /* one line on every phone */
   .mail { font-size: 1.4rem; }
+  .panel footer { gap: .2rem 1rem; font-size: .82rem; }
 }
 @media screen and (max-width: 420px) {
   .topnav { font-size: .88rem; }
@@ -369,7 +380,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 @media print {
   :root, :root[data-theme="dark"] {
     --bg: #fff; --text: #000; --body: #000; --muted: #444; --line: #ccc; --line-2: #999;
-    --link: #000; --section: #666; --navy: #fff; --on-navy: #000; --on-navy-body: #000; --on-navy-line: #ccc;
+    --link: #000; --section: #666; --navy: #fff; --on-navy: #000; --on-navy-body: #000; --on-navy-line: #ccc; --on-navy-muted: #444;
     color-scheme: light;
     font-size: 9.5pt;
     line-height: 1.4;
@@ -387,7 +398,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topic { padding: 0 1rem 0 0; }
   .topic + .topic { padding-left: 1rem; }
   .topic h3, .pub-title, .entry-role { font-size: 11.5pt; }
-  .topic p, .panel .lead { font-size: 10pt; margin-top: .2rem; }
+  section.panel { break-inside: avoid; }   /* Contact and the last line stay on one page */
+  .topic ul { margin-top: .2rem; padding-left: 1.4rem; }
+  .topic li { margin: 0; font-size: 10pt; }
+  .panel .lead { font-size: 10pt; margin-top: .2rem; }
+  .panel footer { margin-top: .6rem; padding-top: .3rem; }
   .row, .entry, ul.news li, .skill-row { padding: .45rem 0; break-inside: avoid; }
   .row { grid-template-columns: 130px 1fr 110px; }
   .entry, ul.news li, .skill-row { grid-template-columns: 130px 1fr; }

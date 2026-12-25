@@ -623,7 +623,7 @@ function articleJsonLd(p) {
    phone they would leave a hole at the right. Only visible text is touched
    (between > and <), never an attribute or a script. */
 const KEEP = /\([^()]{3,30}\)[.,:]?|[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+[.,]?/g;
-const GLUE = /\b((?:[A-Z]|Prof|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|College(?= Park)|Quebec(?= City)|El(?= Naggar)|PLAXIS(?= 3D)) (?=[A-Z0-9])/g;
+const GLUE = /\b((?:[A-Z]|Prof|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|College(?= Park)|Quebec(?= City)|El(?= Naggar)|Yunfeng(?= Zhang)|Fall(?= 2)|PLAXIS(?= 3D)) (?=[A-Z0-9])/g;
 const LAST = /(\S+) ((?:<[a-z][^>]*>)*[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*(?:<\/(?:p|li|dd|div|a|h2|h3)>|<span class="badge))/g;
 const shown = (t) => t.replace(/<[^>]*>/g, "").replace(/^.*>/, "").replace(/&[a-z]+;/g, " "); // the letters a reader sees
 const keepTogether = (html) =>

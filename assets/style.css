@@ -27,7 +27,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -65,7 +65,7 @@ body {
 }
 
 /* The page column. 1120px, not the full window: on a wide monitor an uncapped
-   line of 17px text runs past 200 characters, and the eye loses its place
+   line of 16px text runs past 200 characters, and the eye loses its place
    returning to the start of the next line. On wide screens the section titles
    take the left 220px of it (under the photo) and the text the rest. */
 .container {
@@ -77,7 +77,7 @@ body {
 
 /* Reading measure. The page column is right for STRUCTURE, publication
    entries, news with its date gutter, roles with right-aligned dates, all of
-   which want room. Running PROSE does not: at 17px the full column is ~120
+   which want room. Running PROSE does not: at 16px the full column is ~120
    characters and comfortable prose is 65-75. So prose gets its own narrower
    measure while the page keeps its width. */
 :root { --measure: 34rem; }   /* rem, so it is the same width everywhere */
@@ -151,7 +151,8 @@ header.masthead .identity { flex: 1 1 300px; }
    space between lines INSIDE one, or the reader cannot tell where a block ends.
    The text runs to the same right edge as the line above it and the boxes below. */
 header.masthead .identity p { margin: 1.2rem 0; line-height: 1.62; }
-header.masthead .identity p.statement { font-size: 1.22rem; font-weight: 400; line-height: 1.42; }
+/* the two summary sentences always look the same: change them together */
+header.masthead .identity p.statement, header.masthead .identity p.statement + p { font-size: 1.25rem; line-height: 1.45; }
 
 header.masthead h1 {
   margin: 0 0 4px 0;
@@ -527,11 +528,13 @@ dl.spec dd:last-child, dl.spec dt:nth-last-child(2) { border-bottom: 0; }
   .home main > section > .entry:last-child { margin-bottom: 0; }
   .home main dl.spec dt:first-child, .home main dl.spec dt:first-child + dd { padding-top: 0; }
 
-  /* the boxes end level with the bottom of the photo */
+  /* the boxes end level with the bottom of the photo, with the same space above,
+     between and below the two summary sentences (never under 1rem) */
   header.masthead .identity { align-self: stretch; display: flex; flex-direction: column; }
   header.masthead .subtitle { margin-bottom: 0; }
-  header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: 1.6rem 0 0; }
-  header.masthead .linkrow { margin-top: auto; padding-top: 1.6rem; }
+  header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: auto 0 0; padding-top: 1rem; }
+  header.masthead .linkrow { margin-top: auto; padding-top: 1rem; }
+  header.masthead .linkrow a { padding: .65rem .9rem; }
 }
 
 /* a long title wraps beside its date, so every date stays at the right edge */
@@ -568,9 +571,9 @@ dl.spec dd:last-child, dl.spec dt:nth-last-child(2) { border-bottom: 0; }
 }
 
 @media (max-width: 560px) {
-  :root { font-size: 16px; }
   .container { padding: 1.5rem 1.15rem 3rem; }
   header.masthead { gap: 1.25rem; }
+  header.masthead .identity p.statement, header.masthead .identity p.statement + p { font-size: 1.125rem; }
   header.masthead h1 { font-size: 1.75rem; }
   header.masthead img.avatar { width: 130px; height: 195px; }
   ul.news li { flex-direction: column; gap: .1rem; }

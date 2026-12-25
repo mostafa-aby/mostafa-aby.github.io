@@ -28,7 +28,7 @@ const profile = {
   // Who and where. The title line above it already says Ph.D. student and civil
   // engineering, and College Park, so this does not.
   bio: `I work with Prof. Yunfeng Zhang in the Structural Engineering Laboratory
-        at the University of Maryland.`,
+        at the University&nbsp;of&nbsp;Maryland.`,
   // The text in search results and link previews. It stands alone there, so it
   // says who he is; the page itself says that in the title line.
   description: `I am a Ph.D. student in civil engineering at the

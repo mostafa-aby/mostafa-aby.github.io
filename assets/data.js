@@ -24,7 +24,7 @@ const profile = {
   shareImage: "assets/share-card.jpg",
   // The first sentence under the name: what the research is for, in one line on a
   // desktop screen. Layout from Mojtaba's site, 2026-12-25.
-  statement: `My research predicts how materials and structures deform and fail under load.`,
+  statement: `My research seeks to understand and predict deformation and failure in materials and structures.`,
   // Who and where. The title line above it already says Ph.D. student and civil
   // engineering, and College Park, so this does not.
   bio: `I work with Prof. Yunfeng Zhang in the Structural Engineering Laboratory

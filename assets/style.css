@@ -151,7 +151,7 @@ header.masthead .identity { flex: 1 1 300px; }
    space between lines INSIDE one, or the reader cannot tell where a block ends.
    The text runs to the same right edge as the line above it and the boxes below. */
 header.masthead .identity p { margin: 1.2rem 0; line-height: 1.62; }
-header.masthead .identity p.statement { font-size: 1.22rem; font-weight: 600; line-height: 1.42; }
+header.masthead .identity p.statement { font-size: 1.22rem; font-weight: 400; line-height: 1.42; }
 
 header.masthead h1 {
   margin: 0 0 4px 0;

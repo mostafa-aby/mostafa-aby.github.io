@@ -18,7 +18,7 @@
   --on-navy-body:  #d7e0e6;
   --on-navy-line:  #4a6076;
   --on-navy-muted: #a9bac7;
-  --on-navy-edge:  #a9cbe6;   /* button outlines in the top bar and in Contact */
+  --on-navy-edge:  #a9cbe6;   /* outlines of the theme button and the Contact buttons */
 
   --serif: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -91,8 +91,7 @@ strong { font-weight: 600; }
   white-space: nowrap;
 }
 .btn:hover, #theme-toggle:hover { background: rgba(127, 165, 200, .18); text-decoration: none; }
-.btn-small { min-height: 40px; padding: .5rem 1.1rem; font-size: .88rem; }
-.topbar .btn, .band .btn { border-color: var(--on-navy-edge); color: var(--on-navy); }
+.band .btn { border-color: var(--on-navy-edge); color: var(--on-navy); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ---------- Top bar ---------- */
@@ -153,8 +152,7 @@ h1 { margin-top: 1.25rem; font-size: 3.6rem; letter-spacing: -.028em; line-heigh
 .statement { margin-top: .9rem; font-size: 1.125rem; line-height: 1.55; }
 .place + .statement { margin-top: 1.2rem; }
 .masthead .actions { margin-top: 1.7rem; }
-.textlinks { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.1rem; font-size: .92rem; font-weight: 600; }
-.textlinks a { padding: .3rem 0; }
+.textlinks { display: contents; }   /* on phones these three are plain links beside the photo */
 
 /* ---------- Sections ---------- */
 section[id] { scroll-margin-top: 1rem; }
@@ -290,6 +288,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topic + .topic { border-left: 0; border-top: 1px solid var(--on-navy-line); }
   section { padding: 3rem 0; }
 }
+/* tablets: slightly tighter buttons, so all four stay in one row */
+@media screen and (min-width: 640px) and (max-width: 1000px) {
+  .masthead .actions { gap: .5rem; }
+  .masthead .btn { padding-left: 1.6vw; padding-right: 1.6vw; font-size: clamp(.8rem, 2vw, .95rem); }
+}
 /* tablets held upright: the photo stays beside the text */
 @media screen and (min-width: 640px) and (max-width: 859px) {
   .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 2rem; padding: 2.5rem 0 3rem; align-items: start; }
@@ -328,19 +331,18 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   h1 { margin-top: .7rem; font-size: min(2.9rem, calc((100vw - 40px) / 12.1)); line-height: 1.15; }
   .identity > .role { grid-area: 3 / 1; margin-top: 1rem; font-size: min(1.4rem, calc((100vw - 40px) / 17.6)); line-height: 1.3; }
   .identity > .place { grid-area: 4 / 1; margin-top: .6rem; font-size: min(1rem, calc((100vw - 40px) / 22)); }
-  .identity > .textlinks { grid-area: 5 / 1; align-self: end; flex-direction: column; gap: 0; margin-top: .6rem; }
+  .identity .textlinks { display: flex; grid-area: 5 / 1; align-self: end; flex-direction: column; margin-top: .6rem; }
   .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
   .place + .statement { margin-top: 1.4rem; }
   .statement { line-height: 1.5; }
-  .masthead .actions { gap: .6rem; margin-top: 1.4rem; }
-  .masthead .actions .btn { flex: 1 1 auto; padding-left: .75rem; padding-right: .75rem; }
-  .textlinks a { padding: .35rem 0; }
+  .masthead .actions { display: contents; }
+  .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 1.4rem; }
+  .textlinks .btn, .textlinks .btn:hover { display: block; min-height: 0; padding: .35rem 0; border: 0; background: none; font-size: .92rem; line-height: 1.55; }
   h2 { font-size: min(2.3rem, calc((100vw - 40px) / 13.6)); }   /* never larger than the name */
   .topic h3 { font-size: min(1.25rem, calc((100vw - 88px) / 13)); }
   .row, .entry, ul.news li, .skill-row { display: block; padding: 1.2rem 0; }
   .when, .skill-group, .skill-items { display: block; }
   .when, .skill-group { margin-bottom: .25rem; }   /* a date or label stands a little apart from its text */
-  .topbar .btn-small { display: none; }   /* the same button is right below */
   .pub-title, .entry-role { margin-top: .4rem; font-size: 1.15rem; line-height: 1.35; letter-spacing: 0; }
   .row .pub-links { margin-bottom: -.25rem; }
   .row .pub-links a { padding: .45rem 0; }

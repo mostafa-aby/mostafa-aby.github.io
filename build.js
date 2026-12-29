@@ -170,7 +170,7 @@ const topbar = (home) =>
       <button id="theme-toggle" type="button">
         <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
       </button>
-      ${cvLink(home, "btn btn-light btn-small")}
+      ${cvLink(home, "btn btn-small")}
     </div></div>`;
 
 /* The buttons and text links (2026-12-25). A link that leaves the site
@@ -190,7 +190,7 @@ function cvLink(base, cls) {
 const contact = () => {
   const mail = urlOf("Email");
   return `<p class="on-paper">${mail.replace("mailto:", "")}</p>
-    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
+    <div class="actions"><a class="btn" href="${mail}">Send an Email</a>${outLink(urlOf("LinkedIn"), "LinkedIn", "btn")}</div>`;
 };
 
 function masthead(base) {
@@ -203,7 +203,7 @@ function masthead(base) {
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${D.profile.bio}</p>
-        <div class="actions"><a class="btn btn-main" href="#publications">View Publications</a>${cvLink(base, "btn")}</div>
+        <div class="actions"><a class="btn" href="#publications">View Publications</a>${cvLink(base, "btn")}</div>
         <div class="textlinks">${outLink(urlOf("Scholar"), "Google Scholar")}${outLink(urlOf("LinkedIn"), "LinkedIn")}<a href="${urlOf("Email")}">Email</a></div>
       </div>
       <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="320" height="427">

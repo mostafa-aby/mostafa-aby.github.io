@@ -203,6 +203,7 @@ line between sections are set at the top of `assets/style.css`.
   If you rename or remove a section, change its line in `MENU` too.
 - `statement`, `bio` and `researchPoints` in `data.js` are the texts at the top.
   `description` is what search results show.
+- Buttons are outlines with no fill, light blue on the dark page and in the blue areas, navy on the light page.
 - Contact has only two buttons, Email and LinkedIn. The printed page shows the address there.
 - `interests` is not shown any more; search engines still read it.
 

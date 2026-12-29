@@ -185,12 +185,12 @@ function cvLink(base, cls) {
   return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">View CV</a>`;
 }
 
-/* The last section: four ways to reach him. Buttons are no use on paper, so the
+/* The last section: two ways to reach him. Buttons are no use on paper, so the
    printed page has the address instead. */
-const contact = (base) => {
+const contact = () => {
   const mail = urlOf("Email");
   return `<p class="on-paper">${mail.replace("mailto:", "")}</p>
-    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${cvLink(base, "btn btn-line")}${outLink(urlOf("Scholar"), "Google Scholar", "btn btn-line")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
+    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
 };
 
 function masthead(base) {
@@ -525,7 +525,7 @@ const homeSections = (base) =>
     // Certifications after the core record: MOOCs should not outrank skills or papers.
     add("certifications", "Certifications", certifications(), "Certifications");
     add("affiliations", "Professional Affiliations", list(D.affiliations), "Affiliations");
-    add("contact", "Contact", contact(base));
+    add("contact", "Contact", contact());
   });
 
 
@@ -642,7 +642,7 @@ const keepTogether = (html) =>
 
 function page({ title, description, canonical, body, base, jsonLd, ogType, bar, home }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

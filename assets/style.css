@@ -35,7 +35,7 @@
   line-height: 1.55;
 }
 
-/* Dark, applied only when the visitor picks it. */
+/* Dark, the default: build.js puts data-theme="dark" on every page. */
 :root[data-theme="dark"] {
   --bg:      #13181d;
   --line:    #36414a;
@@ -219,10 +219,10 @@ ul.news .when, .skill-group { line-height: 1.68; }
 
 /* ---------- Contact and footer ---------- */
 /* Contact is a band from edge to edge of the window, like the top bar: the title,
-   then four buttons of one size in one row (two by two on phones) */
+   then two buttons of one size side by side */
 section.panel { border-top: 0; padding: 2.6rem 0 1.3rem; }
 @media screen {
-  .band .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 11rem)); }
+  .band .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); }
   .band .btn { padding-left: .5rem; padding-right: .5rem; }
   .on-paper { display: none; }
 }
@@ -324,11 +324,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .avatar { width: auto; height: calc(100vh - 120px); height: calc(100svh - 120px); min-height: 150px; max-height: 320px; }
 }
 @media screen and (min-width: 860px) and (max-height: 480px) { .topics { padding: 1.5rem 0; } }
-/* four Contact buttons still fit in one row here, a little smaller */
-@media screen and (min-width: 640px) and (max-width: 759px) {
-  .band .actions { gap: .6rem; }
-  .band .btn { font-size: .88rem; }
-}
 /* phones */
 @media screen and (max-width: 639px) {
   /* the name runs across, then the photo beside the title and the links, so the

@@ -4,8 +4,8 @@
    All page content is real HTML, so the site works fully with
    JavaScript off, which is how search engines see it.
 
-   Light is the default. Clicking switches to dark and the choice
-   is remembered. The button's visible text is handled by CSS, so
+   Dark is the default (data-theme on the html tag, set in build.js).
+   Clicking switches to light and the choice is remembered. The button's visible text is handled by CSS, so
    it is already correct before this file runs; this only wires up
    the click and keeps the screen-reader label in sync.
    ============================================================ */

@@ -173,15 +173,24 @@ const topbar = (home) =>
     </div></div>`;
 
 /* The buttons (2026-12-29): four in one row under the summary, each link once. On
-   phones the last three are plain links beside the photo. A link that leaves the
-   site opens in its own tab and carries a small arrow. */
+   phones the last three are plain links beside the photo. Each has its own icon;
+   the small arrow is only on the links of the papers. */
 const ARROW = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg>`;
+const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {
+  cv: icon("M6 1.5h8.2L20 7.3v13.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zm7.3 1.9v4.8h4.8zM7.5 12v1.7h9V12zm0 4.2v1.7h9v-1.7z"),
+  scholar: icon("M12 4 24 9.5 12 15 0 9.5zM5 13.5v4.3C6.7 19.4 9.2 20.3 12 20.3s5.3-.9 7-2.5v-4.3l-7 3.2zM24 9.45V17h-1.8v-6.7z"),
+  linkedin: icon("M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.3 7.7V19h2.9V9.7zM6.75 5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.1 9.7V19H13v-4.9c0-1.3.5-2.1 1.6-2.1s1.5.8 1.5 2.1V19H19v-5.5c0-2.7-1.3-4-3.3-4-1.4 0-2.3.7-2.8 1.5V9.7z"),
+  email: icon("M3.5 4h17A1.5 1.5 0 0 1 22 5.5v.9l-10 6.3L2 6.4v-.9A1.5 1.5 0 0 1 3.5 4zM22 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8.7l10 6.3z"),
+};
+const iconLink = (url, label, name) =>
+  `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}${label}</a>`;
 const urlOf = (name) => D.links.find((l) => l.name === name).url;
 const outLink = (url, label, cls) =>
   `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
 /* Opens the PDF in a new tab instead of downloading it; the viewer has its own save button. */
 function cvLink(base, cls) {
-  return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">View CV</a>`;
+  return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}View CV</a>`;
 }
 
 /* The last section: two ways to reach him. Buttons are no use on paper, so the
@@ -189,7 +198,7 @@ function cvLink(base, cls) {
 const contact = () => {
   const mail = urlOf("Email");
   return `<p class="on-paper">${mail.replace("mailto:", "")}</p>
-    <div class="actions"><a class="btn" href="${mail}">Email</a>${outLink(urlOf("LinkedIn"), "LinkedIn", "btn")}</div>`;
+    <div class="actions">${iconLink(mail, "Email", "email")}${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}</div>`;
 };
 
 function masthead(base) {
@@ -202,7 +211,7 @@ function masthead(base) {
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${D.profile.bio}</p>
-        <div class="actions">${cvLink(base, "btn")}<div class="textlinks">${outLink(urlOf("Scholar"), "Google Scholar", "btn")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn")}<a class="btn" href="${urlOf("Email")}">Email</a></div></div>
+        <div class="actions">${cvLink(base, "btn")}<div class="textlinks">${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
       </div>
       <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;

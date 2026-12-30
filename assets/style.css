@@ -92,6 +92,7 @@ strong { font-weight: 600; }
 }
 .btn:hover, #theme-toggle:hover { background: rgba(127, 165, 200, .18); text-decoration: none; }
 .band .btn { border-color: var(--on-navy-edge); color: var(--on-navy); }
+.icon { flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; vertical-align: -.17em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ---------- Top bar ---------- */
@@ -290,9 +291,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 }
 /* tablets: slightly tighter buttons, so all four stay in one row */
 @media screen and (min-width: 640px) and (max-width: 1000px) {
-  .masthead .actions { gap: .5rem; }
-  .masthead .btn { padding-left: 1.6vw; padding-right: 1.6vw; font-size: clamp(.8rem, 2vw, .95rem); }
+  .masthead .actions { gap: .4rem; }
+  .masthead .btn { padding-left: 1.25vw; padding-right: 1.25vw; font-size: clamp(.8rem, 1.75vw, .95rem); }
+  .masthead .icon { margin-right: .35em; }
 }
+@media screen and (min-width: 640px) and (max-width: 719px) { .masthead .icon { display: none; } }   /* no room for them */
 /* tablets held upright: the photo stays beside the text */
 @media screen and (min-width: 640px) and (max-width: 859px) {
   .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 2rem; padding: 2.5rem 0 3rem; align-items: start; }

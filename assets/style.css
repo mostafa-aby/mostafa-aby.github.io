@@ -159,6 +159,8 @@ h1 { margin-top: 1.25rem; font-size: 3.6rem; letter-spacing: -.028em; line-heigh
 section[id] { scroll-margin-top: 1rem; }
 section { padding: 3.6rem 0; border-top: 2px solid var(--section); }
 h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.title-row .btn { margin: -.25rem 0; }   /* the title keeps the height it has in other sections */
 .full > .content, .band .actions { margin-top: 2.875rem; }   /* room under a section title */
 
 /* Navy panels */
@@ -348,6 +350,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .pub-title, .entry-role { margin-top: .4rem; font-size: 1.15rem; line-height: 1.35; letter-spacing: 0; }
   .row .pub-links { margin-bottom: -.25rem; }
   .row .pub-links a { padding: .45rem 0; }
+  .title-row .btn { margin: .1rem 0 -.5rem; }   /* under the title here */
   .band .actions { grid-template-columns: 1fr 1fr; }
   .band .btn { font-size: min(.95rem, calc((50vw - 44px) / 8.5)); }   /* the longest label fits on every phone */
   .panel footer { gap: .2rem 1rem; font-size: .82rem; }
@@ -371,7 +374,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
     font-size: 9.5pt;
     line-height: 1.4;
   }
-  .topbar, .actions, .textlinks, .arrow { display: none; }
+  .topbar, .btn, .actions, .textlinks, .arrow { display: none; }
   .container { max-width: none; padding: 0; }
   .masthead { grid-template-columns: 1fr 110px; gap: 1.5rem; padding: 0 0 1rem; align-items: start; }
   h1 { margin-top: .3rem; font-size: 22pt; }

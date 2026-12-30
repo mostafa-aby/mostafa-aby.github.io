@@ -205,6 +205,7 @@ line between sections are set at the top of `assets/style.css`.
   `description` is what search results show.
 - Buttons are outlines with no fill, light blue on the dark page and in the blue areas, navy on the light page.
 - Each button has a solid icon before its word (`ICON` in `build.js`). They are left out from 640 to 719 px, where four do not fit in one row. Links of papers keep the small arrow.
+- First screen order: View CV, LinkedIn, Google Scholar, Email. Publications has its own "All on Google Scholar" button beside the title.
 - Contact has only two buttons, Email and LinkedIn. The printed page shows the address there.
 - `interests` is not shown any more; search engines still read it.
 

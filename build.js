@@ -211,7 +211,7 @@ function masthead(base) {
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${D.profile.bio}</p>
-        <div class="actions">${cvLink(base, "btn")}<div class="textlinks">${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
+        <div class="actions">${cvLink(base, "btn")}<div class="textlinks">${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
       </div>
       <img class="avatar" src="${base}${D.profile.image}"${avatarSrcset(base)} alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;
@@ -536,9 +536,13 @@ const homeSections = (base) =>
   });
 
 
-/* Every section reads the same way: title on top, rows under it across the page. */
+/* Every section reads the same way: title on top, rows under it across the page.
+   Publications also has the Google Scholar button, at the right end of its title. */
+const titleHtml = (x) => x.id === "publications"
+  ? `<div class="title-row"><h2>${x.title}</h2>${iconLink(urlOf("Scholar"), "All on Google Scholar", "scholar")}</div>`
+  : `<h2>${x.title}</h2>`;
 const sectionHtml = (x) =>
-  `<section id="${x.id}" class="full"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
+  `<section id="${x.id}" class="full">${titleHtml(x)}<div class="content">${x.inner}</div></section>`;
 
 /* Contact is the exception: a navy band from edge to edge of the window, like the
    top bar, with the text column inside it. It ends the page, so the last line

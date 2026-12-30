@@ -1,10 +1,16 @@
 /* ============================================================
-   Design (2026-12-25): warm paper, navy panels, serif titles.
+   Design (2026-12-25): warm paper, navy panels. Geist font since 2026-12-29.
    Palette first. Change the accent in one place: --navy.
    ============================================================ */
 /* Light is the default for everyone. The button switches to dark and the choice
    is remembered. Contrast on --bg (#f7f7f4): text 16:1, body 9:1, muted 5.4:1,
    navy 12:1. */
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 400 600;   /* one file holds every weight between these */
+  font-display: swap;
+}
 :root {
   --bg:      #f7f7f4;
   --line:    #cdd2d4;
@@ -20,8 +26,9 @@
   --on-navy-muted: #a9bac7;
   --on-navy-edge:  #a9cbe6;   /* outlines of the theme button and the Contact buttons */
 
-  --serif: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* One font for everything, served from this site, so every device shows the
+     same page. The others stand in only while it loads. */
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   /* Two sizes for all normal text; titles have their own. */
   --read:  1.0625rem;   /* 17px: sentences, bullets, schools, authors */
@@ -72,7 +79,7 @@ a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
-h1, h2, h3 { color: var(--text); font-family: var(--serif); font-weight: 400; margin: 0; }
+h1, h2, h3 { color: var(--text); font-weight: 600; margin: 0; }
 p { margin: 0; }
 ul { margin: 0; }
 strong { font-weight: 600; }
@@ -116,7 +123,7 @@ strong { font-weight: 600; }
 }
 .brand { margin-right: auto; color: var(--on-navy); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
+.brand-name { display: block; font-weight: 600; font-size: 1.2rem; line-height: 1.2; }
 .brand-role { display: block; margin-top: 2px; color: var(--on-navy-body); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* no capitals: they would turn Ph.D. into PH.D. */
 .topnav { display: flex; gap: 1.5rem; font-size: var(--small); font-weight: 500; }
 .topnav a { color: var(--on-navy); padding: .4rem 0; white-space: nowrap; }
@@ -131,12 +138,13 @@ strong { font-weight: 600; }
   border-radius: 50%;
   background: transparent;
   color: var(--on-navy);
-  font: 1.05rem/1 var(--sans);
+  line-height: 0;
   cursor: pointer;
 }
 #theme-toggle .when-dark { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-light { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
+#theme-toggle svg { width: 18px; height: 18px; vertical-align: middle; }
 
 /* ---------- First screen ---------- */
 .masthead {
@@ -149,15 +157,14 @@ strong { font-weight: 600; }
 .avatar { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
 .eyebrow { color: var(--link); font-size: .8rem; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
 /* The full name stays on one line on every screen: its size is the width of its
-   column divided by 12.1. The name is 11.75 times its font size in the widest
-   font (Noto Serif, on Android) and 10.92 times in Georgia. */
+   column divided by 12.1. The name is 11.93 times its font size in Geist. */
 h1 { margin-top: 1.25rem; font-size: 3.6rem; letter-spacing: -.028em; line-height: 1.05; white-space: nowrap; }
-.role { margin-top: 1.35rem; color: var(--link); font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; }
+.role { margin-top: 1.35rem; color: var(--link); font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
 .place { margin-top: 1.2rem; color: var(--muted); font-weight: 600; }
 /* the two summary sentences always look the same: change them together */
 .statement { margin-top: .9rem; font-size: var(--read); line-height: 1.55; }
 .place + .statement { margin-top: 2.5rem; }   /* a clear break before the summary, the same on every screen */
-.masthead .actions { margin-top: 1.7rem; }
+.masthead .actions { margin-top: 2.875rem; }   /* looks the same as the room above the summary */
 .textlinks { display: contents; }   /* on phones these three are plain links beside the photo */
 
 /* ---------- Sections ---------- */
@@ -184,7 +191,7 @@ h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
 /* every section uses the same three columns: date or label, text, links */
 .row, .entry, ul.news li, .skill-row {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr) 146px;
+  grid-template-columns: 180px minmax(0, 1fr) 146px;
   column-gap: 1.25rem;
   align-items: baseline;   /* the date sits on the same line as the title, in every font */
   border-top: 1px solid var(--line);
@@ -193,10 +200,10 @@ h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
 .rows > :first-child, .content > .entry:first-child, ul.news li:first-child, .skill-row:first-child { border-top: 0; padding-top: 0; }   /* no line under a section title */
 .content > .rows:last-child > :last-child, .content > .entry:last-child, ul.news li:last-child, .skill-row:last-child { padding-bottom: 0; }
 /* no links in these: the text may run a little further right */
-.entry, ul.news li, .skill-row { grid-template-columns: 170px minmax(0, 1fr) 34px; }
+.entry, ul.news li, .skill-row { grid-template-columns: 180px minmax(0, 1fr) 34px; }
 .when { color: var(--muted); font-size: var(--small); font-weight: 600; line-height: 1.5; }
 
-.pub-title, .entry-role { font-size: 1.3rem; letter-spacing: -.008em; line-height: 1.3; }
+.pub-title, .entry-role { font-size: 1.2rem; letter-spacing: -.008em; line-height: 1.3; }
 .pub-title a { color: var(--text); }
 .pub-title a:hover { color: var(--link); }
 .pub-authors { margin-top: .5rem; }
@@ -252,7 +259,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 
 /* ---------- Text held on one line (see keepTogether() in build.js) ---------- */
 .nb { white-space: nowrap; }
-@media (min-width: 860px) { main .nb-wide { white-space: nowrap; } }
+@media (min-width: 640px) { main .nb-wide { white-space: nowrap; } }
 
 /* ---------- Screens ---------- */
 /* the bar stays in view where there is height to spare */
@@ -278,7 +285,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 }
 /* narrower than a laptop: the links go under the paper, so the text keeps its width */
 @media screen and (max-width: 1000px) {
-  .row, .entry, ul.news li, .skill-row { grid-template-columns: 170px minmax(0, 1fr); }
+  .row, .entry, ul.news li, .skill-row { grid-template-columns: 180px minmax(0, 1fr); }
   .row .pub-links { grid-column: 2; flex-flow: row wrap; align-items: baseline; gap: 0 1.3rem; padding-top: .3rem; }
   .row .pub-links a { padding: .3rem 0; }
 }
@@ -345,7 +352,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
   .statement { line-height: 1.5; }
   .masthead .actions { display: contents; }
-  .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 1.4rem; }
+  .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 2.5rem; }
   .textlinks .btn, .textlinks .btn:hover { display: block; min-height: 0; padding: .35rem 0; border: 0; background: none; line-height: 1.55; }
   h2 { font-size: min(2.3rem, calc((100vw - 40px) / 13.6)); }   /* never larger than the name */
   .topic h3 { font-size: min(1.25rem, calc((100vw - 88px) / 13)); }
@@ -376,7 +383,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
     --bg: #fff; --text: #000; --body: #000; --muted: #444; --line: #ccc;
     --link: #000; --section: #666; --navy: #fff; --on-navy: #000; --on-navy-body: #000; --on-navy-line: #ccc; --on-navy-muted: #444;
     color-scheme: light;
-    font-size: 9.5pt; --read: .97rem; --small: .92rem;
+    font-size: 9.2pt; --read: .95rem; --small: .9rem;
     line-height: 1.4;
   }
   .topbar, .btn, .actions, .textlinks, .arrow { display: none; }

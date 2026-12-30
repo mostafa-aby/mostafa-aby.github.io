@@ -161,6 +161,9 @@ const MENU = [
   ["publications", "Publications"],
   ["contact", "Contact"],
 ];
+/* drawn, not letters: the sun and moon characters look different on every device */
+const SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>`;
 const topbar = (home) =>
   `<div class="topbar"><div class="topbar-in">
       <a class="brand" href="${home || "#top"}"><span class="brand-name">${D.profile.name}</span><span class="brand-role">${D.profile.title.split(",")[0]}</span></a>
@@ -168,7 +171,7 @@ const topbar = (home) =>
         ${MENU.map(([id, label, cls]) => `<a${cls ? ` class="${cls}"` : ""} href="${home}#${id}">${label}</a>`).join("\n        ")}
       </nav>
       <button id="theme-toggle" type="button">
-        <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
+        <span class="when-dark">${SUN}</span><span class="when-light">${MOON}</span>
       </button>
     </div></div>`;
 
@@ -713,6 +716,7 @@ ${
         } catch (e) {}
       })();
     </script>
+    <link rel="preload" href="${base}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${base}assets/style.css?v=${CSS_V}" />
 
     <script type="application/ld+json">

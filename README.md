@@ -204,6 +204,8 @@ line between sections are set at the top of `assets/style.css`.
 - `statement`, `bio` and `researchPoints` in `data.js` are the texts at the top.
   `description` is what search results show.
 - Buttons are outlines with no fill, light blue on the dark page and in the blue areas, navy on the light page.
+- One font, Geist, for everything: `assets/fonts/geist.woff2` (weights 400 to 600, free under the license beside it), so every device shows the same page. Titles are 600, the line under the name 500.
+- The sun and moon of the theme button are drawings (`SUN`, `MOON` in `build.js`), because the characters look different on every device.
 - Normal text has two sizes, set at the top of `style.css`: `--read` (17px) and `--small` (15px). Titles have their own.
 - Each button has a solid icon before its word (`ICON` in `build.js`). They are left out from 640 to 719 px, where four do not fit in one row. Links of papers keep the small arrow.
 - First screen order: View CV, LinkedIn, Google Scholar, Email. Publications has its own "All on Google Scholar" button beside the title.

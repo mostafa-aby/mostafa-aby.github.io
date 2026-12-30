@@ -40,9 +40,9 @@ const profile = {
   // on every screen. Fields and problems only; the software is under skills.
   researchTitle: `Research Interests`,
   researchPoints: [
-    { topic: `Constitutive modeling`, points: [`Metals`, `Composites`, `Geomaterials`] },
-    { topic: `Computational mechanics`, points: [`Nonlinear finite elements`, `Damage and failure`, `Experimental validation`] },
-    { topic: `Machine learning`, points: [`Data-driven modeling`, `Deep learning`, `Surrogate models`] },
+    { topic: `Constitutive Modeling`, points: [`Metals`, `Composites`, `Geomaterials`] },
+    { topic: `Computational Mechanics`, points: [`Nonlinear Finite Elements`, `Damage and Failure`, `Experimental Validation`] },
+    { topic: `Machine Learning`, points: [`Data-Driven Modeling`, `Deep Learning`, `Surrogate Models`] },
   ],
 };
 

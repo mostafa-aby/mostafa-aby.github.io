@@ -150,7 +150,7 @@ h1 { margin-top: 1.25rem; font-size: 3.6rem; letter-spacing: -.028em; line-heigh
 .place { margin-top: 1.2rem; color: var(--muted); font-weight: 600; }
 /* the two summary sentences always look the same: change them together */
 .statement { margin-top: .9rem; font-size: 1.125rem; line-height: 1.55; }
-.place + .statement { margin-top: 2rem; }   /* a clear break before the summary, the same on every screen */
+.place + .statement { margin-top: 2.5rem; }   /* a clear break before the summary, the same on every screen */
 .masthead .actions { margin-top: 1.7rem; }
 .textlinks { display: contents; }   /* on phones these three are plain links beside the photo */
 

@@ -94,7 +94,7 @@ strong { font-weight: 600; }
   justify-content: center;
   min-height: 46px;
   padding: .7rem 1.4rem;
-  border: 1px solid var(--link);
+  border: 1.6px solid var(--link);   /* 1px is a single screen pixel at 125 to 175 % scaling, and curves show steps */
   border-radius: 999px;
   color: var(--link);
   font-size: var(--small);
@@ -134,7 +134,7 @@ strong { font-weight: 600; }
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid var(--on-navy-edge);
+  border: 1.6px solid var(--on-navy-edge);
   border-radius: 50%;
   background: transparent;
   color: var(--on-navy);

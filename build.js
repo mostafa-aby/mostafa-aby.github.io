@@ -184,13 +184,13 @@ const ICON = {
   email: icon("M3.5 4h17A1.5 1.5 0 0 1 22 5.5v.9l-10 6.3L2 6.4v-.9A1.5 1.5 0 0 1 3.5 4zM22 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8.7l10 6.3z"),
 };
 const iconLink = (url, label, name) =>
-  `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}${label}</a>`;
+  `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}<span>${label}</span></a>`;
 const urlOf = (name) => D.links.find((l) => l.name === name).url;
 const outLink = (url, label, cls) =>
   `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
 /* Opens the PDF in a new tab instead of downloading it; the viewer has its own save button. */
 function cvLink(base, cls) {
-  return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}View CV</a>`;
+  return `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
 }
 
 /* The last section: two ways to reach him. Buttons are no use on paper, so the
@@ -647,9 +647,14 @@ const keepTogether = (html) =>
         .replace(/ (&middot;|\u00b7) /g, "&nbsp;$1 ")
         .replace(KEEP, (w) => `<span class="${shown(w).length > (w[0] === "(" ? 15 : 13) ? "nb-wide" : "nb"}">${w}</span>`)
     )
-    .replace(LAST, (all, before, last) =>
-      shown(last).length <= 5 || shown(before).length + 1 + shown(last).length <= 13 ? `${before}&nbsp;${last}` : all
-    );
+    .replace(LAST, (all, before, last) => {
+      const size = shown(before).length + 1 + shown(last).length;
+      if (shown(last).length <= 5 || size <= 13) return `${before}&nbsp;${last}`;
+      const [, word, tags] = last.match(/^([^<>]+)((?:<\/[a-z]+>)*)$/) || [];
+      return word && size <= 23 && !/[<>]/.test(before)
+        ? `<span class="nb-wide">${before} ${word}</span>${tags}`   // no word alone on the last line of a wide screen
+        : all;
+    });
 
 function page({ title, description, canonical, body, base, jsonLd, ogType, bar, home }) {
   return `<!doctype html>

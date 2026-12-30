@@ -150,7 +150,7 @@ h1 { margin-top: 1.25rem; font-size: 3.6rem; letter-spacing: -.028em; line-heigh
 .place { margin-top: 1.2rem; color: var(--muted); font-weight: 600; }
 /* the two summary sentences always look the same: change them together */
 .statement { margin-top: .9rem; font-size: 1.125rem; line-height: 1.55; }
-.place + .statement { margin-top: 1.2rem; }
+.place + .statement { margin-top: 2rem; }   /* a clear break before the summary, the same on every screen */
 .masthead .actions { margin-top: 1.7rem; }
 .textlinks { display: contents; }   /* on phones these three are plain links beside the photo */
 
@@ -333,7 +333,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .identity > .place { grid-area: 4 / 1; margin-top: .6rem; font-size: min(1rem, calc((100vw - 40px) / 22)); }
   .identity .textlinks { display: flex; grid-area: 5 / 1; align-self: end; flex-direction: column; margin-top: .6rem; }
   .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
-  .place + .statement { margin-top: 1.4rem; }
   .statement { line-height: 1.5; }
   .masthead .actions { display: contents; }
   .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 1.4rem; }

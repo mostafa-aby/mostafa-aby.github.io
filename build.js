@@ -35,6 +35,10 @@ const ORCID = "https://orcid.org/0009-0005-1025-2257";
    search engines only, with Scholar and LinkedIn, as "the same person". */
 const GITHUB = "https://github.com/mostafa-aby";
 
+/* ---- University page --------------------------------------
+   A small page on the university web space that links back here. */
+const UMD_PAGE = "https://terpconnect.umd.edu/~mjafaria/";
+
 /* ---- Search engine site verification ----------------------
    Google Search Console → Add property → URL prefix → HTML tag.
    It shows: <meta name="google-site-verification" content="XXXX" />
@@ -571,7 +575,7 @@ function personJsonLd() {
   // still belongs here: this is how a search engine ties your name to your
   // publication record. Machines read sameAs; people read the link row.
   const sameAs = [
-    ...new Set([...D.links.filter((l) => /^https?:/.test(l.url)).map((l) => l.url), GITHUB, ORCID]),
+    ...new Set([...D.links.filter((l) => /^https?:/.test(l.url)).map((l) => l.url), GITHUB, ORCID, UMD_PAGE]),
   ]
     .filter(Boolean)
     .map((u) => u.replace("https://linkedin.com/", "https://www.linkedin.com/")); // the address LinkedIn itself uses

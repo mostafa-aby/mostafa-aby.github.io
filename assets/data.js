@@ -30,8 +30,9 @@ const profile = {
   bio: `I work with Prof. Yunfeng Zhang in the Structural Engineering Laboratory
         at the University of&nbsp;Maryland.`,
   // The text in search results and link previews. It stands alone there, so it
-  // says who he is; the page itself says that in the title line.
-  description: `I am a Ph.D. student in civil engineering at the
+  // says who he is, starting with the full name: people search the name, and
+  // Google shows this line under the result. The page itself does not print it.
+  description: `Mostafa Jafarian Abyaneh is a Ph.D. student in civil engineering at the
         University of Maryland, College Park, working with
         Prof. Yunfeng Zhang
         in the Structural Engineering Laboratory.`,

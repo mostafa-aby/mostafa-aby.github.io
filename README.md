@@ -168,7 +168,7 @@ list is empty right now, so neither section prints.
 | Page | Answers | Built from |
 |---|---|---|
 | `/` | everything, the CV itself | `homeSections()` |
-| `/cv/` | *redirect only.* Sends you to `/`, `noindex`, canonical to `/` | hard-coded stub in `build.js` |
+| `/cv/` | *redirect only.* Sends you to `/`, canonical to `/` | hard-coded stub in `build.js` |
 | `/pub/<slug>/` | one paper, its abstract, where to read it | any publication with an `abstract` |
 
 There used to be a separate `/cv/` page, and a "Selected Research" block that
@@ -178,7 +178,7 @@ had to guess which one they wanted. Now the page **is** the CV, in CV order, and
 the PDF sits in the link row for anyone who wants to print or attach it.
 
 `/cv/` stays as a redirect rather than a 404 because that URL was submitted to
-Google Search Console and may be bookmarked. It is `noindex` and canonicals to
+Google Search Console and may be bookmarked. Its canonical address is
 `/`, so the two get merged in the index instead of competing, and it is kept out
 of `sitemap.xml`.
 

@@ -30,6 +30,11 @@ const SITE_URL = "https://mostafa-aby.github.io";
    e.g. "https://orcid.org/0000-0002-1825-0097".                 */
 const ORCID = "";
 
+/* ---- GitHub profile ---------------------------------------
+   Its README links back here. Not in the link row on the page; it goes to
+   search engines only, with Scholar and LinkedIn, as "the same person". */
+const GITHUB = "https://github.com/mostafa-aby";
+
 /* ---- Search engine site verification ----------------------
    Google Search Console → Add property → URL prefix → HTML tag.
    It shows: <meta name="google-site-verification" content="XXXX" />
@@ -566,22 +571,24 @@ function personJsonLd() {
   // still belongs here: this is how a search engine ties your name to your
   // publication record. Machines read sameAs; people read the link row.
   const sameAs = [
-    ...new Set([...D.links.filter((l) => /^https?:/.test(l.url)).map((l) => l.url), ORCID]),
-  ].filter(Boolean);
+    ...new Set([...D.links.filter((l) => /^https?:/.test(l.url)).map((l) => l.url), GITHUB, ORCID]),
+  ]
+    .filter(Boolean)
+    .map((u) => u.replace("https://linkedin.com/", "https://www.linkedin.com/")); // the address LinkedIn itself uses
 
   // Your papers are indexed under three different forms of your name. Listing
   // them here is what lets a search engine merge them into one person.
-  return JSON.stringify(
-    {
-      "@context": "https://schema.org",
+  const person = {
       "@type": "Person",
+      "@id": SITE_URL + "/#person",
       name: D.profile.name,
+      givenName: "Mostafa",
+      familyName: "Jafarian Abyaneh",
       // Your papers are indexed under several forms of your name, and there are
       // other researchers called Mostafa Jafarian. Listing every form you
       // actually publish under is how a search engine merges them into one
       // person instead of scattering them across several.
       alternateName: [
-        "Mostafa Jafarian Abyaneh",
         "M. Jafarian Abyaneh",
         "Mostafa J. Abyaneh",
         "M. J. Abyaneh",
@@ -605,6 +612,31 @@ function personJsonLd() {
         .map((name) => ({ "@type": "CollegeOrUniversity", name })),
       knowsAbout: D.interests.map(collapse),
       sameAs,
+  };
+
+  // WebSite: the name Google may print above the result (it printed "GitHub").
+  // ProfilePage: says this whole page is about one person, the one above.
+  return JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": SITE_URL + "/#website",
+          url: SITE_URL + "/",
+          name: D.profile.name,
+          alternateName: ["Mostafa Jafarian", "mostafa-aby.github.io"],
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": SITE_URL + "/#page",
+          url: SITE_URL + "/",
+          name: D.profile.name,
+          isPartOf: { "@id": SITE_URL + "/#website" },
+          dateModified: new Date().toISOString().slice(0, 10),
+          mainEntity: person,
+        },
+      ],
     },
     null,
     2
@@ -763,7 +795,9 @@ fs.writeFileSync(
    submitted to Google and may be in someone bookmarks, so it must not simply
    404. This stub sends both people and crawlers to the homepage and declares
    the homepage as the canonical address, which is how the two get merged in
-   the index rather than competing. It is deliberately kept out of sitemap.xml.  */
+   the index rather than competing. It is deliberately kept out of sitemap.xml.
+   No "noindex" here: that tells Google to drop the page, not to pass it on to
+   the homepage, which is what the redirect and the canonical are for.          */
 const cvDir = path.join(__dirname, "cv");
 fs.mkdirSync(cvDir, { recursive: true });
 
@@ -775,7 +809,6 @@ fs.writeFileSync(
     <meta charset="UTF-8" />
     <title>CV - ${attr(D.profile.name)}</title>
     <link rel="canonical" href="${SITE_URL}/" />
-    <meta name="robots" content="noindex, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${attr(D.profile.name)} | ${attr(D.profile.title)}, ${attr(D.profile.affiliation)}" />
     <meta property="og:description" content="${attr(collapse(D.profile.description))}" />

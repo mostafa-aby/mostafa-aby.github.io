@@ -28,7 +28,7 @@ const SITE_URL = "https://mostafa-aby.github.io";
    publication record, and it disambiguates you from every other
    Jafarian in the index. Paste the full URL here when you have it,
    e.g. "https://orcid.org/0000-0002-1825-0097".                 */
-const ORCID = "";
+const ORCID = "https://orcid.org/0009-0005-1025-2257";
 
 /* ---- GitHub profile ---------------------------------------
    Its README links back here. Not in the link row on the page; it goes to

@@ -633,7 +633,7 @@ function personJsonLd() {
           url: SITE_URL + "/",
           name: D.profile.name,
           isPartOf: { "@id": SITE_URL + "/#website" },
-          dateModified: new Date().toISOString().slice(0, 10),
+          dateModified: new Date().toISOString().slice(0, 10) + "T00:00:00Z", // Google wants a time too
           mainEntity: person,
         },
       ],

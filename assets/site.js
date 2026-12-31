@@ -4,10 +4,11 @@
    All page content is real HTML, so the site works fully with
    JavaScript off, which is how search engines see it.
 
-   Dark is the default (data-theme on the html tag, set in build.js).
-   Clicking switches to light and the choice is remembered. The button's visible text is handled by CSS, so
-   it is already correct before this file runs; this only wires up
-   the click and keeps the screen-reader label in sync.
+   The page opens in the light or dark setting of the visitor's device (the
+   small script in the head, build.js). Clicking switches it, and that choice
+   is remembered and wins from then on. The button's icon is handled by CSS, so
+   it is already correct before this file runs; this only wires up the click
+   and keeps the screen-reader label in sync.
    ============================================================ */
 
 (function () {
@@ -36,6 +37,20 @@
     }
     label();
   });
+
+  // The device changes while the page is open (sunset, for example): follow it,
+  // unless the visitor has used the button.
+  try {
+    var device = window.matchMedia("(prefers-color-scheme: light)");
+    var follow = function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") return;
+      root.setAttribute("data-theme", device.matches ? "light" : "dark");
+      label();
+    };
+    if (device.addEventListener) device.addEventListener("change", follow);
+  } catch (e) {}
 
   label();
 })();

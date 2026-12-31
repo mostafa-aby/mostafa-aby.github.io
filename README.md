@@ -280,4 +280,5 @@ To publish one anyway: uncomment the `resume.pdf` line in `publish.sh`, point
   generated. Don't hand-edit them; `node build.js` overwrites them.
 - `2f99fa9eca8a5a4dffe443ee83aa688c.txt` is the IndexNow ownership key. It has
   to stay at the site root, exactly as it is.
-- Light mode is the default. The button top-right switches to dark.
+- The page opens in the light or dark setting of the visitor's device. The button in
+  the top bar switches it, and that choice is remembered.

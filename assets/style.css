@@ -46,7 +46,8 @@
   line-height: 1.55;
 }
 
-/* Dark, the default: build.js puts data-theme="dark" on every page. */
+/* Dark. The page follows the visitor's device (script in the head, build.js);
+   without JavaScript it is dark, because the html tag says so. */
 :root[data-theme="dark"] {
   --bg:      #13181d;
   --line:    #36414a;

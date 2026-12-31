@@ -739,12 +739,15 @@ ${
     <link rel="icon" href="/favicon.ico?v=${ICON_V}" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${ICON_V}" />
     <script>
-      // Apply the saved theme before stylesheets/paint, so navigating pages never flashes.
+      // Before the first paint, so nothing flashes: the visitor's own choice (the
+      // button) if there is one, otherwise the light or dark setting of the device.
       (function () {
         try {
-          var t = localStorage.getItem("theme");
-          if (t === "light" || t === "dark")
-            document.documentElement.setAttribute("data-theme", t);
+          var t = null;
+          try { t = localStorage.getItem("theme"); } catch (e) {}
+          if (t !== "light" && t !== "dark")
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
       })();
     </script>

@@ -352,8 +352,8 @@ const experience = [
     location: "Fredericton, NB, Canada",
     dates: "Nov. 2020 - Aug. 2024",
     points: [
-      "Data quality: raised database accuracy and the reliability of client analyses by cleaning and standardizing client datasets.",
-      "Analysis: gave clients recommendations for their business decisions, based on large user datasets.",
+      "Data quality: gave clients consistent data for analysis by cleaning and standardizing their datasets.",
+      "Analysis: turned large user datasets into recommendations for clients' business decisions.",
     ],
   },
   {

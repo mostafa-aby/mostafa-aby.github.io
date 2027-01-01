@@ -328,8 +328,8 @@ const experience = [
     location: "College Park, MD",
     dates: "Jan. 2026 - Present",
     points: [
-      "Sign clips (MDOT SHA): lead the load testing of the aluminum clips that hold overhead highway sign panels; found that bolt yielding, not clip fracture, governs capacity.",
-      "Finite element model: built an Ansys model of the bolted clip connection, with bolt pretension, validated against the tests and solved on UMD's high-performance computing cluster.",
+      "Sign clips (MDOT SHA): found that bolt yielding governs uplift capacity, with clips about 60% stronger; led load tests on the aluminum clips that hold overhead highway sign panels.",
+      "Finite element model: matched the tests, with peak load inside the measured range, using an Ansys model of the bolted connection with pretension on UMD's high-performance computing cluster.",
     ],
   },
   {
@@ -338,9 +338,9 @@ const experience = [
     location: "Storrs, CT",
     dates: "Sep. 2024 - Dec. 2025",
     points: [
-      "Composite damage: simulated the elastic-plastic response of randomized CFRP representative volume elements (RVEs) in Abaqus, including damage initiation and evolution.",
-      "Automation: built a Python pipeline for geometry, meshing, and random material properties, so many composite models run in one batch.",
-      "Sampling: applied statistical sampling to the material properties, so the simulated cases span the full range of property values.",
+      "Composite damage: modeled how damage starts and grows in a CFRP composite, using randomized representative volume elements (RVEs) with elastic-plastic response in Abaqus.",
+      "Automation: ran multiple composite models in one batch with a Python pipeline for geometry, meshing, and random properties.",
+      "Sampling: varied the material properties across the simulated cases by applying statistical sampling.",
     ],
   },
   {
@@ -349,8 +349,8 @@ const experience = [
     location: "Fredericton, NB, Canada",
     dates: "Nov. 2020 - Aug. 2024",
     points: [
-      "Data quality: cleaned and standardized client datasets, raising database accuracy and the reliability of client analyses.",
-      "Analysis: turned large user datasets into recommendations for client business decisions.",
+      "Data quality: raised database accuracy and the reliability of client analyses by cleaning and standardizing client datasets.",
+      "Analysis: gave clients recommendations for their business decisions, based on large user datasets.",
     ],
   },
   {
@@ -359,9 +359,9 @@ const experience = [
     location: "Halifax, NS, Canada",
     dates: "Sep. 2017 - May 2020",
     points: [
-      "Lateral pile response: modeled concrete-filled FRP tube piles in sand with a nonlinear finite element code in MATLAB, validated against full-scale field tests on a highway bridge.",
+      "Lateral pile response: found that slenderness and soil affect the bending of FRP tube piles most, using a nonlinear finite element code in MATLAB validated against full-scale bridge tests.",
       "Axial pile response: modeled FRP piles in multi-layered soil in PLAXIS 3D.",
-      "Recycled-tire concrete: tested concrete with tire-derived aggregate in uniaxial compression for bridge applications.",
+      "Recycled-tire bridge concrete: recommended a 5% limit on tire aggregate where strength matters, based on 12 compression tests.",
     ],
   },
   {
@@ -370,8 +370,8 @@ const experience = [
     location: "Tehran, Iran",
     dates: "Sep. 2014 - Jan. 2017",
     points: [
-      "Concrete testing: tested polymer, ordinary, and lightweight concrete and lime-mortar soil under uniaxial and triaxial compression.",
-      "Rock model: built a disturbed state concept model of rock softening and volume change under triaxial loading.",
+      "Concrete testing: found polymer concrete over 2.2 times as strong as ordinary concrete; tested both, plus lightweight concrete and lime-mortar soil, under uniaxial and triaxial compression.",
+      "Rock model: matched published triaxial tests on sandstone and granite, with a disturbed state model of softening and volume change.",
       "Peer review: contributed to peer review for journal submissions in materials engineering.",
     ],
   },

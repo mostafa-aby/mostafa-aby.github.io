@@ -66,6 +66,12 @@ const assetHash = (rel) => {
 const CSS_V = assetHash("assets/style.css");
 const JS_V = assetHash("assets/site.js");
 const ICON_V = assetHash("favicon.svg");
+/* The photo for search results. Its address ends with a code made from the picture,
+   so a new photo gets a new address and search engines cannot keep the old one. */
+const searchPhoto = () => {
+  const rel = D.profile.searchImage || D.profile.image;
+  return `${SITE_URL}/${rel}?v=${assetHash(rel)}`;
+};
 
 /* ---- Load data.js as the single source of truth ----------- */
 const src = fs.readFileSync(path.join(__dirname, "assets", "data.js"), "utf8");
@@ -599,7 +605,7 @@ function personJsonLd() {
         "Mostafa Jafarian",
       ],
       url: SITE_URL + "/",
-      image: SITE_URL + "/" + (D.profile.searchImage || D.profile.image),
+      image: searchPhoto(),
       jobTitle: D.profile.title,
       ...(D.profile.location
         ? { homeLocation: { "@type": "Place", name: D.profile.location } }
@@ -638,7 +644,7 @@ function personJsonLd() {
           name: D.profile.name,
           isPartOf: { "@id": SITE_URL + "/#website" },
           // The picture we prefer beside the search result.
-          primaryImageOfPage: SITE_URL + "/" + (D.profile.searchImage || D.profile.image),
+          primaryImageOfPage: searchPhoto(),
           dateModified: new Date().toISOString().slice(0, 10) + "T00:00:00Z", // Google wants a time too
           mainEntity: person,
         },

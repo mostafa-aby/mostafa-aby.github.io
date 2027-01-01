@@ -599,7 +599,7 @@ function personJsonLd() {
         "Mostafa Jafarian",
       ],
       url: SITE_URL + "/",
-      image: SITE_URL + "/" + D.profile.image,
+      image: SITE_URL + "/" + (D.profile.searchImage || D.profile.image),
       jobTitle: D.profile.title,
       ...(D.profile.location
         ? { homeLocation: { "@type": "Place", name: D.profile.location } }
@@ -637,6 +637,8 @@ function personJsonLd() {
           url: SITE_URL + "/",
           name: D.profile.name,
           isPartOf: { "@id": SITE_URL + "/#website" },
+          // The picture we prefer beside the search result.
+          primaryImageOfPage: SITE_URL + "/" + (D.profile.searchImage || D.profile.image),
           dateModified: new Date().toISOString().slice(0, 10) + "T00:00:00Z", // Google wants a time too
           mainEntity: person,
         },

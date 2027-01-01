@@ -22,6 +22,9 @@ const profile = {
   // both the wide and the small square previews show them whole. Remake it with
   // share-card.js after the name, the title or the photo changes.
   shareImage: "assets/share-card.jpg",
+  // The photo search engines may show beside the result. They show a square and
+  // cut a tall photo themselves, so this one is already square. No text in it.
+  searchImage: "assets/profile-search.jpg",
   // The first sentence under the name: what the research is for, in one line on a
   // desktop screen. Layout from Mojtaba's site, 2026-12-25.
   statement: `My research seeks to understand and predict deformation and failure in materials and structures.`,

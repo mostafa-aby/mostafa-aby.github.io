@@ -739,9 +739,11 @@ ${
 
     <!-- The icon: a cube whose edges draw an M, on the navy of the top bar. The SVG
          has a lighter tile for dark browser tabs, the .ico (16, 32, 48 px) is for
-         browsers and crawlers that ask for it by name, the PNG is for phone home
+         browsers and crawlers that ask for it by name, the 96 px PNG is for search
+         results (Google does not read SVG icons), the last one is for phone home
          screens. Root-absolute paths: this site is served at the domain root. -->
     <link rel="icon" href="/favicon.svg?v=${ICON_V}" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png?v=${ICON_V}" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.ico?v=${ICON_V}" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${ICON_V}" />
     <script>

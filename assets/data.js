@@ -328,7 +328,7 @@ const experience = [
     location: "College Park, MD",
     dates: "Jan. 2026 - Present",
     points: [
-      "Sign clips (MDOT SHA): found that bolt yielding governs uplift capacity, with clips about 60% stronger; led load tests on the aluminum clips that hold overhead highway sign panels.",
+      "Sign clips (MDOT SHA): found that bolt yielding governs uplift capacity, with clips about 60% stronger; led over 30 load tests on the aluminum clips that hold overhead highway sign panels.",
       "Finite element model: matched the tests, with peak load inside the measured range, using an Ansys model of the bolted connection with pretension on UMD's high-performance computing cluster.",
     ],
   },
